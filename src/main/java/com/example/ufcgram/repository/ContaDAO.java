@@ -243,6 +243,41 @@ public class ContaDAO {
         }
     }
 
+    // Get Seguidores em Comum em Comum: recupera quais usuarios que o usuario sessao segue seguem uma determino usuario
+    public ArrayList<Usuario> consultarSeguidoresComuns(int matrSessao, int matrPerfil) {
+
+        String sql = "select * from Conta where matr in (select matr_seguidor from seguidores where matr_seguido = ? and matr_seguidor in (select matr_seguido from seguidores where matr_seguidor = ?))";
+
+
+        try (Connection conn = ConnectionBD.getConnnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, matrPerfil);  // Substitui o "?" do SQL pela a matricula do perfil
+            stmt.setInt(2, matrSessao);  // Substitui o "?" do SQL pela a matricula do usuario em sessao
+
+            try(ResultSet rs = stmt.executeQuery()) {
+                ArrayList<Usuario> seguidores = new ArrayList<>();
+                while(rs.next()) {
+                    Usuario usuario = new Usuario();
+                    usuario.setMatricula(rs.getInt("matr"));  // Armazena o valor da coluna matricula
+                    usuario.setNome(rs.getString("nome"));  // Armazena o valor da coluna Nome
+                    usuario.setSenha(rs.getString("senha"));  // Armazena o valor da coluna Senha
+                    usuario.setEmail(rs.getString("email"));  // Armazena o valor da coluna Email
+                    usuario.setIdade(rs.getInt("idade"));  // Armazena o valor da coluna Idade
+                    usuario.setCurso(rs.getString("curso")); // Armazena o valor da coluna Curso
+                    usuario.setCampus(rs.getString("campus"));  // Armazena o valor da coluna Campus
+                    usuario.setBio(rs.getString("bio")); ; // Armazena o valor da coluna Bio
+                    usuario.setSemestreInicial(rs.getString("semestreInicial"));  // Armazena o valor da coluna Semestre
+                    usuario.setGenero(rs.getString("genero"));  // Armazena o valor da coluna Genero
+                    seguidores.add(usuario);
+                }
+                return seguidores; // Retorna o ArrayList com os objetos dos seguidores de um usuario
+
+            }
+        } catch(SQLException e) {
+            throw new RuntimeException("Erro ao conectar com o banco de dados: ", e); // Caso o metodo getConnnection() de algum erro
+        }
+    }
+
     // Get Seguidor: recupera, em seguidores, os seguidores de um usuário
     public ArrayList<Usuario> consultarSeguidores(int matriculaSeguido) {
 

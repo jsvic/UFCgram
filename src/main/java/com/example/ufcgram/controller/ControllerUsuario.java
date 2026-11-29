@@ -28,6 +28,7 @@ public class ControllerUsuario {
     @FXML private Label cursoConta; // recupera o elemento do curso da conta
     @FXML private Label seguidores; // recupera o elemento dos seguidores da conta
     @FXML private Label seguindos; // recupera o elemento dos seguindos da conta
+    @FXML private Label seguidoresComuns; // recupera o elemento dos seguindos da conta
     @FXML private TextArea descricaoConta; // recupera o elemento da descricao da conta
     @FXML private Label emailConta; // recupera o elemento do email da conta
     @FXML private Label idadeConta; // recupera o elemento da idade da conta
@@ -502,6 +503,27 @@ public class ControllerUsuario {
             listPostsComentados.setManaged(true);
             listPostsComentados.setVisible(true);
         } else {
+
+            if(!usuarioSessao.seguidoresComuns(usuarioPerfil.getMatricula()).isEmpty()) {
+                int qtd = 0;
+                String textoComuns = "Usuários que seguem esse perfil: ";
+                for(Usuario usuario : usuarioSessao.seguidoresComuns(usuarioPerfil.getMatricula())) {
+                    System.out.printf("\n%s\n", textoComuns);
+                    if(qtd == 0) {
+                        textoComuns +=  "%s".formatted(usuario.getNome());
+                    } else {
+                        textoComuns +=  ", %s".formatted(usuario.getNome());
+                    }
+                    qtd++;
+                    if(qtd == 3) {
+                        textoComuns += " e outros %d usuarios".formatted(usuarioSessao.seguidoresComuns(usuarioPerfil.getMatricula()).size() - 3);
+                        break;
+                    }
+                }
+
+                seguidoresComuns.setText(textoComuns);
+            }
+
             listPostCriados.setManaged(false);
             listPostCriados.setVisible(false);
             listPostCurtidos.setManaged(false);
