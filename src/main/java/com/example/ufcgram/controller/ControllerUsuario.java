@@ -459,16 +459,25 @@ public class ControllerUsuario {
     public void buscarPublicacoes() throws IOException {
         // define em qual lista de publicacoes vai ocorrer a busca
         ArrayList<Publicacao> publicacoes = new ArrayList<>();
-
-        if(Objects.equals(listPost, "CRIADOS")) {
-            publicacoes = usuarioSessao.recuperarPublicacoes();
-        } else if(Objects.equals(listPost, "COMENTADOS")){
-            publicacoes = usuarioSessao.recuperarPublicacoesComentadas();
+        if(usuarioSessao.getMatricula() == usuarioPerfil.getMatricula()) {
+            // caso seja o perfil da conta em sessao
+            if (Objects.equals(listPost, "CRIADOS")) {
+                // caso esteja listado os posts criados
+                publicacoes = usuarioSessao.recuperarPublicacoes();
+            } else if (Objects.equals(listPost, "COMENTADOS")) {
+                // caso esteja listado os posts comentados
+                publicacoes = usuarioSessao.recuperarPublicacoesComentadas();
+            } else {
+                // caso esteja listado os posts curtidos
+                publicacoes = usuarioSessao.recuperarPublicacoesCurtidas();
+            }
         } else {
-            publicacoes = usuarioSessao.recuperarPublicacoesCurtidas();
+            // caso seja o perfil de outros usuario
+            System.out.printf("\nNome do Perfil: %s\n", usuarioPerfil.getNome());
+            publicacoes = usuarioPerfil.recuperarPublicacoes(); // busca pelos posts criados pelo usuario
         }
 
-        listarPublicacoes(buscar(publicacoes, inPesquisa.getText()));
+        listarPublicacoes(buscar(publicacoes, inPesquisa.getText())); // lista os posts buscados
     }
 
 
