@@ -75,6 +75,15 @@ public class Consulta {
         return publicacao;
     }
 
+    // Recupera os seguidores em comum de duas contas
+
+    public ArrayList<Usuario> buscarSeguidoresComuns(int matrSessao, int matrPerfil) {
+        contaCadastro.validarMatricula(matrPerfil);
+        contaCadastro.validarMatricula(matrSessao);
+
+        return dao.consultarSeguidoresComuns(matrSessao, matrPerfil);
+    }
+
     //Recupera as publicações criadas pelo usuário (da mais recente para a mais antiga)
 
     public ArrayList<Publicacao> recuperarPublicacoes(int matricula) {

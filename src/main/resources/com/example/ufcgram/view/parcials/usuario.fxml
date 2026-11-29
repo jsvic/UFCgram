@@ -32,10 +32,13 @@
                 </HBox>
                 <Label fx:id="cursoConta" styleClass="title-2"/>
                 <TextArea fx:id="descricaoConta" styleClass="descricaoConta" disable="true"/>
-                <HBox styleClass="btnGroup" fx:id="btnGroup">
-                    <Button text="Seguir" fx:id="btnSeguir" onAction="#seguirPerfil" styleClass="accent"/>
-                    <Button text="Seguindo" fx:id="btnDeixarSeguir" onAction="#deixarSeguirPerfil" styleClass="ordinary"/>
-                </HBox>
+                <VBox>
+                    <Label fx:id="seguidoresComuns" styleClass="text-bold"/>
+                    <HBox styleClass="btnGroup" fx:id="btnGroup">
+                        <Button text="Seguir" fx:id="btnSeguir" onAction="#seguirPerfil" styleClass="accent"/>
+                        <Button text="Seguindo" fx:id="btnDeixarSeguir" onAction="#deixarSeguirPerfil" styleClass="ordinary"/>
+                    </HBox>
+                </VBox>
             </VBox>
 
             <Separator/>

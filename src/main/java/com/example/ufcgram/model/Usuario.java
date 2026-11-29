@@ -71,11 +71,18 @@ public class Usuario extends Aluno {
         return false;
     }
 
+    public ArrayList<Usuario> seguidoresComuns(int matrPerfil) {
+        // retorna quais usuarios o usuario em sessao seguem tambem seguem um determinado perfil
+        return  new Consulta().buscarSeguidoresComuns(matricula, matrPerfil);
+    }
+
     public ArrayList<Publicacao> recuperarPublicacoesCurtidas() {
+        // recupera as publicadas curtidas pelo usuario em sessao
         return new Consulta().recuperarPublicacoesCurtidas(matricula);
     }
 
     public ArrayList<Publicacao> recuperarPublicacoesComentadas() {
+        // recupera as publicacoes comentadas pelo usuario em sessao
         return new Consulta().recuperarPublicacoesComentadas(matricula);
     }
 
