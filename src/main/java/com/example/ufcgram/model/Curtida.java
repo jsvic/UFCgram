@@ -4,7 +4,7 @@ package com.example.ufcgram.model;
 
 import com.example.ufcgram.service.CadastroInteracao;
 import com.example.ufcgram.service.Consulta;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 //Classe Curtida: curtida de um usuário em uma publicação.
@@ -26,7 +26,7 @@ public class Curtida extends InteracaoPublicacao {
 
     //Construtor para montar uma curtida que veio do banco de dados:
 
-    public Curtida(int matriculaUsuario, int idPublicacao, LocalDate dataHoraInteracao) {
+    public Curtida(int matriculaUsuario, int idPublicacao, LocalDateTime dataHoraInteracao) {
         super(matriculaUsuario, idPublicacao, dataHoraInteracao);
     }
 

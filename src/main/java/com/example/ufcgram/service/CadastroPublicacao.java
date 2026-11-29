@@ -5,7 +5,7 @@ package com.example.ufcgram.service;
 import com.example.ufcgram.model.PublicacaoEvento;
 import com.example.ufcgram.model.PublicacaoTexto;
 import com.example.ufcgram.repository.PublicacaoDAO;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 //Classe responsável pelas ações principais das publicações (criar, editar e excluir)
 //e pela comunicação com o banco de dados. As validações ficam na classe ValidacaoPublicacao.
@@ -27,7 +27,7 @@ public class CadastroPublicacao {
         validacao.validarTexto(publicacao);
 
         //A data de criação é definida pelo sistema
-        publicacao.setDataHoraCriacao(LocalDate.now());
+        publicacao.setDataHoraCriacao(LocalDateTime.now());
 
         dao.criarTexto(publicacao);
     }
@@ -39,7 +39,7 @@ public class CadastroPublicacao {
         validacao.validarNovoEvento(publicacao);
 
         //A data de criação é definida pelo sistema
-        publicacao.setDataHoraCriacao(LocalDate.now());
+        publicacao.setDataHoraCriacao(LocalDateTime.now());
 
         dao.criarEvento(publicacao);
     }

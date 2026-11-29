@@ -3,11 +3,8 @@ package com.example.ufcgram.repository;
 //Imports
 
 import com.example.ufcgram.model.Curtida;
-import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.sql.*;
 import java.util.ArrayList;
 
 //Classe para ligar os valores de Curtida que estao no BD
@@ -25,7 +22,7 @@ public class CurtidaDAO {
 
             stmt.setInt(1, curtida.getIdPublicacao());
             stmt.setInt(2, curtida.getMatriculaUsuario());
-            stmt.setDate(3, Date.valueOf(curtida.getDataHoraInteracao()));
+            stmt.setTimestamp(3, Timestamp.valueOf(curtida.getDataHoraInteracao()));
 
             stmt.executeUpdate();
         } catch (SQLException e) {
@@ -112,7 +109,7 @@ public class CurtidaDAO {
             curtidas.add(new Curtida(
                     rs.getInt("matriculaUsuario"),
                     rs.getInt("idPublicacao"),
-                    rs.getDate("dataHoraInteracao").toLocalDate()
+                    rs.getTimestamp("dataHoraInteracao").toLocalDateTime()
             ));
         }
         return curtidas;

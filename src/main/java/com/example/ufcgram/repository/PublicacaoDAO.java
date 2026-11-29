@@ -12,6 +12,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 //Classe para ligar os valores de Publicacao que estao no BD
 //Os dois tipos de publicação ficam na mesma tabela, diferenciados pela coluna "tipo" (TEXTO ou EVENTO).
@@ -34,7 +36,7 @@ public class PublicacaoDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, publicacao.getMatriculaCriador());
-            stmt.setDate(2, Date.valueOf(publicacao.getDataHoraCriacao()));
+            stmt.setTimestamp(2, Timestamp.valueOf(publicacao.getDataHoraCriacao()));
             stmt.setString(3, publicacao.getTexto());
 
             try (ResultSet rs = stmt.executeQuery()) {
@@ -59,7 +61,7 @@ public class PublicacaoDAO {
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setInt(1, publicacao.getMatriculaCriador());
-            stmt.setDate(2, Date.valueOf(publicacao.getDataHoraCriacao()));
+            stmt.setTimestamp(2, Timestamp.valueOf(publicacao.getDataHoraCriacao()));
             stmt.setString(3, publicacao.getTitulo());
             stmt.setString(4, publicacao.getDescricao());
             stmt.setString(5, publicacao.getLocal());
@@ -265,7 +267,7 @@ public class PublicacaoDAO {
     private Publicacao montarPublicacao(ResultSet rs) throws SQLException {
         int idPublicacao = rs.getInt("idPublicacao");
         int matriculaCriador = rs.getInt("matriculaCriador");
-        LocalDate dataHoraCriacao = rs.getDate("dataHoraCriacao").toLocalDate();
+        LocalDateTime dataHoraCriacao = rs.getTimestamp("dataHoraCriacao").toLocalDateTime();
 
         if (rs.getString("tipo").equals("EVENTO")) {
             return new PublicacaoEvento(

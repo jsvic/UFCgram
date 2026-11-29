@@ -4,7 +4,7 @@ package com.example.ufcgram.repository;
 
 import com.example.ufcgram.model.Comentario;
 import java.sql.Connection;
-import java.sql.Date;
+import java.sql.Timestamp;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -26,7 +26,7 @@ public class ComentarioDAO {
 
             stmt.setInt(1, comentario.getIdPublicacao());
             stmt.setInt(2, comentario.getMatriculaUsuario());
-            stmt.setDate(3, Date.valueOf(comentario.getDataHoraInteracao()));
+            stmt.setTimestamp(3, Timestamp.valueOf(comentario.getDataHoraInteracao()));
             stmt.setString(4, comentario.getTexto());
 
             stmt.executeUpdate();
@@ -140,7 +140,7 @@ public class ComentarioDAO {
                     rs.getInt("idComentario"),
                     rs.getInt("matriculaUsuario"),
                     rs.getInt("idPublicacao"),
-                    rs.getDate("dataHoraInteracao").toLocalDate(),
+                    rs.getTimestamp("dataHoraInteracao").toLocalDateTime(),
                     rs.getString("texto")
             ));
         }

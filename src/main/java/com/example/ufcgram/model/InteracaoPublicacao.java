@@ -2,13 +2,13 @@ package com.example.ufcgram.model;
 
 //Import
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 //Classe Mãe InteracaoPublicacao: dados comuns a uma curtida e a um comentário.
 //Curtida e Comentario herdam esta classe.
 
 public class InteracaoPublicacao {
-    protected LocalDate dataHoraInteracao;
+    protected LocalDateTime dataHoraInteracao;
     protected int matriculaUsuario;
     protected int idPublicacao;
 
@@ -25,7 +25,7 @@ public class InteracaoPublicacao {
 
     //Construtor para montar uma interação que veio do banco de dados:
 
-    public InteracaoPublicacao(int matriculaUsuario, int idPublicacao, LocalDate dataHoraInteracao) {
+    public InteracaoPublicacao(int matriculaUsuario, int idPublicacao, LocalDateTime dataHoraInteracao) {
         this.matriculaUsuario = matriculaUsuario;
         this.idPublicacao = idPublicacao;
         this.dataHoraInteracao = dataHoraInteracao;
@@ -33,7 +33,7 @@ public class InteracaoPublicacao {
 
     //Getters
 
-    public LocalDate getDataHoraInteracao() {
+    public LocalDateTime getDataHoraInteracao() {
         return dataHoraInteracao;
     }
     public int getMatriculaUsuario() {
@@ -45,7 +45,7 @@ public class InteracaoPublicacao {
 
     //Setters
 
-    public void setDataHoraInteracao(LocalDate dataHoraInteracao) {
+    public void setDataHoraInteracao(LocalDateTime dataHoraInteracao) {
         this.dataHoraInteracao = dataHoraInteracao;
     }
     public void setMatriculaUsuario(int matriculaUsuario) {

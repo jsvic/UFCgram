@@ -6,7 +6,7 @@ import com.example.ufcgram.model.Comentario;
 import com.example.ufcgram.model.Curtida;
 import com.example.ufcgram.repository.ComentarioDAO;
 import com.example.ufcgram.repository.CurtidaDAO;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 //Classe responsável pelas ações principais das interações (curtir, descurtir e comentar)
 //e pela comunicação com o banco de dados. As validações ficam na classe ValidacaoPublicacao.
@@ -29,7 +29,7 @@ public class CadastroInteracao {
         validacao.validarCurtida(curtida);
 
         //A data da interação é definida pelo sistema
-        curtida.setDataHoraInteracao(LocalDate.now());
+        curtida.setDataHoraInteracao(LocalDateTime.now());
 
         curtidaDAO.inserir(curtida);
     }
@@ -51,7 +51,7 @@ public class CadastroInteracao {
 
         //A data da interação é definida pelo sistema
 
-        comentario.setDataHoraInteracao(LocalDate.now());
+        comentario.setDataHoraInteracao(LocalDateTime.now());
 
         comentarioDAO.inserir(comentario);
     }
