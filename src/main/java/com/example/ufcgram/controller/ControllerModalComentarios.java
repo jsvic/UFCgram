@@ -27,18 +27,18 @@ public class ControllerModalComentarios {
     @FXML
     private ModalPane modalPane; // Referencia o fundo do modal
     @FXML private ModalBox modalBox; // Referencia o conteudo do modal
-    @FXML private VBox comentariosList; // Referencia o campo de confirmacao do modal do deletar conta
+    @FXML private VBox comentariosList; // referencia o elemento de listagem dos posts
 
     //Controller do componente Mensagem
-    @FXML private ControllerMensagem mensagemController;
+    @FXML private ControllerMensagem mensagemController; // controller do elemento da mensagem
 
-    private Usuario usuarioSessao;
-    private Publicacao publicacao;
+    private Usuario usuarioSessao; // usuario em sessao
+    private Publicacao publicacao; // publicacao a ser listada os comentarios
 
     @FXML public void initialize() {
         // Metodo que executa assim que o FXMl é iniciado
 
-        modalBox.setOnClose((e) -> modalPane.hide());
+        modalBox.setOnClose((e) -> modalPane.hide()); // define o evento de fechar ao clicar no "x"
     }
 
     @FXML public void abrirModal(Publicacao publicacao, Usuario usuarioSessao) throws IOException {
@@ -53,8 +53,9 @@ public class ControllerModalComentarios {
 
     @FXML
     public void listarComentario(ArrayList<Comentario> comentarios) throws IOException {
+        // lista os comentarios do post
         String itemComentario;
-        comentariosList.getChildren().clear();
+        comentariosList.getChildren().clear(); // exclue os posts listados
         for(Comentario comentario: comentarios) {
             itemComentario = """
                       <?import javafx.scene.control.*?>
@@ -89,57 +90,57 @@ public class ControllerModalComentarios {
                         </VBox>
                     """.formatted(comentario.getIdComentario(),
                     new Feed().consultarUsuarioPorMatriucula(comentario.getMatriculaUsuario()).getNome(),
-                    comentario.getDataHoraInteracao().toString(), comentario.getTexto());
-            FXMLLoader loader = new FXMLLoader();
+                    comentario.getDataHoraInteracao().toString(), comentario.getTexto()); // cria o elemento do comentario inserindo as informacoes do objeto
+            FXMLLoader loader = new FXMLLoader(); // instancia um objeto de carregamento do FXML
 
             Parent item = loader.load(
                     new ByteArrayInputStream(itemComentario.getBytes(StandardCharsets.UTF_8))
-            );
+            ); // cria um elemento FXML a partir de uma String
 
-            System.out.printf("\n\nlista comentarios\nPublicacao id: %d\nComentario id: %d\nTexto comentario: %s\n\n", publicacao.getIdPublicacao(),comentario.getIdComentario(), comentario.getTexto());
 
-            MenuButton configComentario = (MenuButton) loader.getNamespace().get("configComentario");
-            Button btnEditar = (Button) loader.getNamespace().get("btnEditar");
-            Button btnCancelar = (Button) loader.getNamespace().get("btnCancelar");
-            MenuItem editar = (MenuItem) loader.getNamespace().get("editar");
-            MenuItem excluir = (MenuItem) loader.getNamespace().get("excluir");
-            TextArea textComentario = (TextArea) loader.getNamespace().get("textComentario");
+            MenuButton configComentario = (MenuButton) loader.getNamespace().get("configComentario"); // pega o menu de configuracao do comentario
+            Button btnEditar = (Button) loader.getNamespace().get("btnEditar"); // pega o botao de habilitar a edicao comentario
+            Button btnCancelar = (Button) loader.getNamespace().get("btnCancelar"); // pega o botao de cancelar a edicao do comentario
+            MenuItem editar = (MenuItem) loader.getNamespace().get("editar"); // pega o botao de edicao do comentario
+            MenuItem excluir = (MenuItem) loader.getNamespace().get("excluir"); // pega o botao de excluir o comentario
+            TextArea textComentario = (TextArea) loader.getNamespace().get("textComentario"); // pega o campo do conteudo do comentario
 
             if(usuarioSessao.getMatricula() == comentario.getMatriculaUsuario()) {
+                // caso o comentario seja feito pelo usuario em sessao, mostra as configuracoes do comentario
                 configComentario.setVisible(true);
                 configComentario.setManaged(true);
             }
 
-            editar.setOnAction(event -> habilitarEdicao(textComentario, btnEditar, btnCancelar));
+            editar.setOnAction(event -> habilitarEdicao(textComentario, btnEditar, btnCancelar)); // define um evento ao clicar no botao de habilitar a edicao
             excluir.setOnAction(event -> {
                 try {
                     excluirComentario(comentario);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-            });
+            }); // define o evento ao clicar o botao de excluir
 
-            btnEditar.setOnAction(event -> editarComentario(textComentario, comentario, btnEditar, btnCancelar));
-            btnCancelar.setOnAction(event -> desabilitarEdicao(comentario, textComentario, btnEditar, btnCancelar));
-            comentariosList.getChildren().add(item);
+            btnEditar.setOnAction(event -> editarComentario(textComentario, comentario, btnEditar, btnCancelar)); // define um evento ao clicar no botao de editar o comentario
+            btnCancelar.setOnAction(event -> desabilitarEdicao(comentario, textComentario, btnEditar, btnCancelar)); // define um evento ao clicar no botao de cancelar a edicao
+            comentariosList.getChildren().add(item); // adiciona o elemento do comentario na listagem de comentagens
         }
     }
 
     @FXML
     public void comentar() throws IOException {
-        Comentario comentario = new Comentario(usuarioSessao.getMatricula(), inComentario.getText());
-        comentario.comentarPublicacao(publicacao);
-        System.out.printf("\n\ncomentario id novo (comentar): %d\n\n", comentario.getIdComentario());
+        // cria um comentario
+        Comentario comentario = new Comentario(usuarioSessao.getMatricula(), inComentario.getText()); // cria um objeto comentario com as informacoes da conta em sessao e do campo do comentario
+        comentario.comentarPublicacao(publicacao); // cria um novo comentario
 
-        listarComentario(publicacao.getComentarios());
-        limpar();
+        listarComentario(publicacao.getComentarios()); // lista os comentarios novamente
+        limpar(); // limpa o campo do conteudo do comentario
     }
 
     @FXML
     public void habilitarEdicao(TextArea textComentario, Button editar, Button cancelar) {
-
-        textComentario.setEditable(true);
-        textComentario.setStyle("-fx-background-color:-color-bg-default;");
+        // habilita editar o conteudo do comentario
+        textComentario.setEditable(true); // permite editar o conteudo do comentario
+        textComentario.setStyle("-fx-background-color:-color-bg-default;"); // altera a cor de fundo
         editar.setVisible(true);
         editar.setManaged(true);
         cancelar.setVisible(true);
@@ -148,11 +149,10 @@ public class ControllerModalComentarios {
 
     @FXML
     public void desabilitarEdicao(Comentario comentario, TextArea textComentario, Button editar, Button cancelar) {
-        System.out.printf("\n\ncomentario id (desabilitar): %d\n\n", comentario.getIdComentario());
-
-        textComentario.setEditable(false);
-        textComentario.setStyle("-fx-background-color:-color-bg-subtle;");
-        textComentario.setText(comentario.getTexto());
+        // desabilita editar o comentario
+        textComentario.setEditable(false); // impossibilita a edicao do conteudo do comentario
+        textComentario.setStyle("-fx-background-color:-color-bg-subtle;"); // volta com a cor de fundo normal
+        textComentario.setText(comentario.getTexto()); // volta com o valor original do comentario
         editar.setManaged(false);
         editar.setVisible(false);
         cancelar.setManaged(false);
@@ -161,22 +161,22 @@ public class ControllerModalComentarios {
 
     @FXML
     public void editarComentario(TextArea textComentario, Comentario comentario, Button editar, Button cancelar) {
-        System.out.printf("\n\ncomentario id (editarcomentario): %d\n\n", comentario.getIdComentario());
-
-        comentario.setTexto(textComentario.getText());
+        // altera o valor do conteudo do comentario
+        comentario.setTexto(textComentario.getText()); // muda o valor do texto do comentario pelo valor do campo inserido pelo usuario
         comentario.editarComentario(publicacao);
 
-        desabilitarEdicao(comentario, textComentario, editar, cancelar);
+        desabilitarEdicao(comentario, textComentario, editar, cancelar); // desabilita a edicao
     }
 
     @FXML
     public void excluirComentario(Comentario comentario) throws IOException {
-        System.out.printf("\n\ncomentario id (excluir): %d\n\n", comentario.getIdComentario());
-        listarComentario(comentario.removerComentario(publicacao).getComentarios());
+        // remove um comentario
+        listarComentario(comentario.removerComentario(publicacao).getComentarios()); // lista os comentarios ja com o comentario excluido
     }
 
     @FXML
     public void limpar() {
+        // limpa o campo de criar comentario
         inComentario.setText("");
     }
 }

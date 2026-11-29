@@ -13,12 +13,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class ControllerCadastroFinais {
+    // controller da ultima pagina do cadastro
 
-    private Usuario usuario;
-
-    public void setConta(Usuario usuario) {
-        this.usuario = usuario;
-    }
+    private Usuario usuario; // objeto do cadastro
 
     @FXML
     private TextArea inDescricao; // Atributo que referencia o campo Descricao
@@ -39,16 +36,16 @@ public class ControllerCadastroFinais {
         )
         ); // Abre o arquivo FXML
 
-        Parent root = loader.load();
+        Parent root = loader.load(); // carrega o fxml
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow();
+                .getWindow(); // recupera a janela atual
 
         ControllerLogin controller = loader.getController(); // Armazena o controller do FXMl
         controller.abrirMesagemCadastro(); // Carrega a mensagem de criacao de conta na tela de login
 
-        stage.getScene().setRoot(root); // Adiona o arquino na janela
+        stage.getScene().setRoot(root); // Adiona o arquino na janela atual
     }
 
     @FXML
@@ -59,17 +56,19 @@ public class ControllerCadastroFinais {
                 getClass().getResource(
                         "/com/example/ufcgram/view/viewCadastroAcademico.fxml"
                 )
-        );
+        ); // recupera o arquivo fxml
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow();
+                .getWindow(); // recupera a janela atual
 
-        stage.getScene().setRoot(root);
+        stage.getScene().setRoot(root); // adiciona o arquivo fxml na janela atual
     }
 
     @FXML
     public void limpar() {
+        // metodos chamado pelo botao limpar, volta o valor padrao nos campos
+
         inDescricao.setText(""); // Retoma o valor do campo descricao ao valor inicial
         inSenha.setText(""); // Retoma o valor do campo senha ao valor inicial
         inConfirmaSenha.setText(""); // Retoma o valor do campo confirmar senha ao valor inicial
@@ -89,7 +88,7 @@ public class ControllerCadastroFinais {
             // Verifica se o objeto Usuario foi recebido.
             if (this.usuario == null) {
                 throw new RuntimeException(
-                        "Não foi possível concluir o cadastro. Volte e preencha os dados novamente."
+                        "Não foi possível concluir o cadastro. Volte e preencha os dados novamente." // erro caso o controller academico nao passe o objeto
                 );
             }
             //Adiciona a descrição ao usuário.
@@ -97,7 +96,6 @@ public class ControllerCadastroFinais {
 
             //Encaminha os dados para o Model e, posteriormente, para o Service.
             this.usuario.criarUsuario(this.usuario, senha, confirmarSenha);
-            System.out.println("Processo de cadastro finalizado com sucesso!");
             abrirLogin(event);
 
         } catch (Exception e) {
@@ -105,8 +103,7 @@ public class ControllerCadastroFinais {
                     "Erro no Cadastro",
                     extrairMensagem(e),
                     "danger"
-            );
-            System.out.println("Ocorreu um erro ao realizar o cadastro.");
+            ); // caso tenha algum erro, exibe o erro para o usuario
         }
     }
     //Metodo de extração de mensagem
@@ -122,4 +119,9 @@ public class ControllerCadastroFinais {
         }
         return partes[1];
     }
+
+    public void setConta(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
 }

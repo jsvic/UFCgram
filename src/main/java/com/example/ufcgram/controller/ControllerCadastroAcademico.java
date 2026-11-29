@@ -14,12 +14,10 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class ControllerCadastroAcademico {
+    // Controller para a segunda pagina do cadastro, para informacoes academicas
 
-    private Usuario usuario;
+    private Usuario usuario; // Cria um atributo usuario
 
-    public void setConta(Usuario usuario){
-        this.usuario = usuario;
-    }
 
     @FXML private Spinner<Integer> inMatr;  // Atributo que referencia o campo Matricul
     @FXML private ComboBox<String> inCurso; // Atributo que referencia o campo Curso
@@ -39,7 +37,7 @@ public class ControllerCadastroAcademico {
                         100000 // Valor padrão
 
                 )
-        );
+        ); // Adiciona valores no campo matricula
 
         inCurso.getItems().addAll(  // Configura o valor no campo Curso
                 "Administração (Diurno)",
@@ -185,11 +183,11 @@ public class ControllerCadastroAcademico {
         )
         ); // Abre o arquivo FXML
 
-        Parent root = loader.load();
+        Parent root = loader.load(); // Carrega o arquivo FXML
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow();
+                .getWindow(); // Recupera a janela atual
 
         ControllerCadastroFinais controller = loader.getController(); // Armazena o controller do FXMl
         controller.setConta(usuario); // Passa o objeto Conta para o Controller
@@ -205,13 +203,13 @@ public class ControllerCadastroAcademico {
                 getClass().getResource(
                         "/com/example/ufcgram/view/viewCadastroPessoais.fxml"
                 )
-        );
+        ); // Recupera o arquivo FXML
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow();
+                .getWindow(); // Recupera a janela atual
 
-        stage.getScene().setRoot(root);
+        stage.getScene().setRoot(root); // Adiciona o arquivo FXML na janela atual
     }
 
     @FXML
@@ -226,8 +224,10 @@ public class ControllerCadastroAcademico {
 
     @FXML
     public void continuarCadastro(ActionEvent event) throws IOException {
+        // Metodo chamado ao clicar em avancar
+
         if (usuario == null) {
-            throw new IllegalStateException("Conta não foi repassada para ControllerCadastroAcademico");
+            throw new IllegalStateException("Conta não foi repassada para ControllerCadastroAcademico"); // Caso o controller pessoais nao passe o objeto
         }
 
         String curso, semestre, campus;
@@ -239,19 +239,24 @@ public class ControllerCadastroAcademico {
         campus = inCampus.getValue(); // Pega o valor do Campus
 
         if (usuario != null){
-            usuario.setMatricula(matr);
-            usuario.setCurso(curso);
-            usuario.setSemestreInicial(semestre);
-            usuario.setCampus(campus);
+            usuario.setMatricula(matr); // adiciona o valor da matricula no objeto
+            usuario.setCurso(curso); // adiciona o valor da curso no objeto
+            usuario.setSemestreInicial(semestre); // adiciona o valor da semestre no objeto
+            usuario.setCampus(campus); // adiciona o valor da campus no objeto
         }
 
         try {
-            System.out.printf("\nInformações:\nMatr: %d\ncurso: %s\nsemestre: %s\ncampus: %s\n", matr, curso, semestre, campus);
-            abrirCadastroFinal(event);
+            abrirCadastroFinal(event); // abre para proxima pagina
         } catch (Exception e) {
             String[] msgError= e.getMessage().split(": "); // Seleciona apenas a mensagem necessária para o usuario
             mensagemController.exibir("Erro no Login", msgError[1], "danger"); // Exibe o componente de Mensage com o texto do erro
         }
 
+    }
+
+    public void setConta(Usuario usuario){
+        // recebe um objeto e adicona como valor no atributo usuario
+
+        this.usuario = usuario;
     }
 }

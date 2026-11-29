@@ -22,43 +22,45 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class ControllerUsuario {
+    // controller para a tela de perfil
 
-    @FXML private Label nomeConta;
-    @FXML private Label cursoConta;
-    @FXML private Label seguidores;
-    @FXML private Label seguindos;
-    @FXML private TextArea descricaoConta;
-    @FXML private Label emailConta;
-    @FXML private Label idadeConta;
-    @FXML private Label generoConta;
-    @FXML private Label matrConta;
-    @FXML private Label campusConta;
-    @FXML private Label semetreConta;
+    @FXML private Label nomeConta; // recupera o elemento do nome da conta
+    @FXML private Label cursoConta; // recupera o elemento do curso da conta
+    @FXML private Label seguidores; // recupera o elemento dos seguidores da conta
+    @FXML private Label seguindos; // recupera o elemento dos seguindos da conta
+    @FXML private TextArea descricaoConta; // recupera o elemento da descricao da conta
+    @FXML private Label emailConta; // recupera o elemento do email da conta
+    @FXML private Label idadeConta; // recupera o elemento da idade da conta
+    @FXML private Label generoConta; // recupera o elemento do genero da conta
+    @FXML private Label matrConta; // recupera o elemento da matricula da conta
+    @FXML private Label campusConta; // recupera o elemento do campus da conta
+    @FXML private Label semetreConta; // recupera o elemento do semestre da conta
 
-    @FXML private VBox postList;
-    @FXML private HBox usuario;
-    @FXML private Button btnSeguir;
-    @FXML private Button btnDeixarSeguir;
-    @FXML private Button listPostCriados;
-    @FXML private Button listPostCurtidos;
-    @FXML private Button listPostsComentados;
+    @FXML private VBox postList; // recupera o elemento para listar os posts da conta
+    @FXML private HBox usuario; // recupera o elemento pai do elemento parcial
+    @FXML private Button btnSeguir; // recupera o elemento do botao de seguir a conta
+    @FXML private Button btnDeixarSeguir; // recupera o elemento do botao de deixar de seguir a conta
+    @FXML private Button listPostCriados; // recupera o elemento para listar os posts que a conta criou
+    @FXML private Button listPostCurtidos; // recupera o elemento para lsitar os posts que a conta em sessao curtiu
+    @FXML private Button listPostsComentados; // recupera o elemento para listar os posts que a conta em sessao comentou
 
-    private boolean status = false;
-    private String listPost;
+    private boolean status = false; // status para a tela esta aberta ou nao
+    private String listPost; // define qual a lista de post esta vigente
 
-    @FXML TextField inPesquisa;
+    @FXML TextField inPesquisa; // campo de busca do post
 
-    private Usuario usuarioSessao;
-    private Usuario usuarioPerfil;
-    private Feed feed;
+    private Usuario usuarioSessao; // usuario em sessao
+    private Usuario usuarioPerfil; // usuario do perfil
+    private Feed feed; // feed  do usuario em sessao
 
-    @FXML ControllerModalDeletarPost modalExcluir;
-    @FXML ControllerModalEditarPost modalEditar;
-    @FXML ControllerModalComentarios modalComentarios;
-    @FXML ControllerNavBar controllerNavBar;
-    @FXML private ControllerMensagem mensagemController;
+    @FXML ControllerModalDeletarPost modalExcluir; // controller do modal de deletar o post
+    @FXML ControllerModalEditarPost modalEditar; // controller do modal de editar o post
+    @FXML ControllerModalComentarios modalComentarios; // controller do modal de comentarios do post
+    @FXML ControllerNavBar controllerNavBar; // controller do modal do navbar
+    @FXML private ControllerMensagem mensagemController; // controller do modal da mensagem
 
     public void setControllerModals(ControllerModalDeletarPost controllerDeletar, ControllerModalEditarPost controllerEditar, ControllerModalComentarios controllerComentarios, ControllerNavBar controllerNavBar, ControllerMensagem controllerMensagem) {
+        // recebe os controller necessarios
         modalExcluir = controllerDeletar;
         modalEditar = controllerEditar;
         modalComentarios = controllerComentarios;
@@ -67,44 +69,47 @@ public class ControllerUsuario {
     }
 
     public void setContas(Usuario usuarioSessao, Usuario usuarioPerfil) throws IOException {
-        System.out.printf("\nConta Sessao (Conta): %d\nConta perfil: %d\n", usuarioSessao.getMatricula(), usuarioPerfil.getMatricula());
+        // recebe as contas em sessao e a do perfil
         this.usuarioSessao = usuarioSessao;
         this.usuarioPerfil = usuarioPerfil;
         feed = new Feed(usuarioSessao);
 
-        mostarInfos();
-        listarPublicacoes(usuarioPerfil.recuperarPublicacoes());
+        mostarInfos(); // exibe as informacoes do perfil
+        listarPublicacoes(usuarioPerfil.recuperarPublicacoes()); // lista as publicacoes criadas do perfil
     }
 
     @FXML public void seguir(int matr) throws IOException {
+        // seguir o perfil
         usuarioSessao.seguir(matr);
-        listarPublicacoes(usuarioPerfil.recuperarPublicacoes());
-        controllerNavBar.listarUsuarios(feed.getUsuariosRecomendados());
-        mostarInfos();
-        btnDeixarSeguir.setVisible(true);
-        btnDeixarSeguir.setManaged(true);
-        btnSeguir.setVisible(false);
-        btnSeguir.setManaged(false);
+        listarPublicacoes(usuarioPerfil.recuperarPublicacoes()); // atualiza a listagem de publicoes criadas
+        controllerNavBar.listarUsuarios(feed.getUsuariosRecomendados()); // atualiza a listagem de usuarios recomendados
+        mostarInfos(); // atualiza as informacoes da tela de perfil
+        btnSeguir.setManaged(false); // faz os outros elementos desconsiderar o botao de seguir
+        btnSeguir.setVisible(false); // faz o botao de seguir ser invisivel para o usuario
+        btnDeixarSeguir.setManaged(true); // faz os outros elementos considerar o botao de deixar de seguir
+        btnDeixarSeguir.setVisible(true); // faz o botao de deixar de seguir ser visivel para o usuario
     }
 
     @FXML public void deixarSeguir(int matr) throws IOException {
+        // deixar de seguir o perfil
         usuarioSessao.deixarSeguir(matr);
-        listarPublicacoes(usuarioPerfil.recuperarPublicacoes());
-        controllerNavBar.listarUsuarios(feed.getUsuariosRecomendados());
-        mostarInfos();
-        btnDeixarSeguir.setVisible(false);
-        btnDeixarSeguir.setManaged(false);
-        btnSeguir.setVisible(true);
-        btnSeguir.setManaged(true);
+        listarPublicacoes(usuarioPerfil.recuperarPublicacoes()); // atualiza a listagem de publicoes criadas
+        controllerNavBar.listarUsuarios(feed.getUsuariosRecomendados()); // atualiza a listagem de usuarios recomendados
+        mostarInfos(); // atualiza as informacoes da tela de perfil
+        btnSeguir.setManaged(true); // faz os outros elementos considerar o botao de seguir
+        btnSeguir.setVisible(true); // faz o botao de seguir ser visivel para o usuario
+        btnDeixarSeguir.setManaged(false); // faz os outros elementos desconsiderar o botao de deixar de seguir
+        btnDeixarSeguir.setVisible(false); // faz o botao de deixar de seguir ser invisivel para o usuario
     }
 
     @FXML public void listarPublicacoes(ArrayList<Publicacao> publicacoesList) throws IOException {
+        // listar as publicacoes do usuario
         String itemPublicacao;
-        postList.getChildren().clear();
+        postList.getChildren().clear(); // remove as publicacoes listadas
         for(Publicacao publicacao: publicacoesList) {
 
             if(Objects.equals(publicacao.getTipo(), "TEXTO")) {
-                PublicacaoTexto texto = (PublicacaoTexto) publicacao;
+                PublicacaoTexto texto = (PublicacaoTexto) publicacao; // caso seja um post do tipo texto, recupera o objeto do tipo texto
                 itemPublicacao = """
                         <?import javafx.scene.layout.*?>
                         <?import javafx.scene.control.*?>
@@ -154,7 +159,7 @@ public class ControllerUsuario {
                     """.formatted(texto.getIdPublicacao(),
                         feed.consultarUsuarioPorMatriucula(texto.getMatriculaCriador()).getNome(),
                         texto.getDataHoraCriacao().toString() ,texto.getTexto(), texto.totalCurtidas(),
-                        texto.totalComentarios());
+                        texto.totalComentarios()); // cria o elemento do post, inserindo as informacoes do objeto
             } else {
                 PublicacaoEvento evento = (PublicacaoEvento) publicacao;
                 itemPublicacao = """
@@ -216,64 +221,64 @@ public class ControllerUsuario {
                         feed.consultarUsuarioPorMatriucula(evento.getMatriculaCriador()).getNome(),
                         evento.getDataHoraCriacao().toString(),
                         evento.getDescricao(), evento.getLocal(), evento.getDataEvento().toString(),
-                        evento.totalCurtidas(), evento.totalCurtidas());
+                        evento.totalCurtidas(), evento.totalCurtidas()); // cria o elemento do post, inserindo as informacoes do objeto
             }
 
-            FXMLLoader loader = new FXMLLoader();
-
-            System.out.printf("\n======\npublicacao id: %d\n=======\n", publicacao.getIdPublicacao());
+            FXMLLoader loader = new FXMLLoader(); // cria uma instancia do carregamento do fxml
 
             Parent item = loader.load(
                     new ByteArrayInputStream(
                             itemPublicacao.getBytes(StandardCharsets.UTF_8)
                     )
-            );
+            ); // cria um elemento fxml a partir da string
 
-            Button btnSeguir = (Button) loader.getNamespace().get("btnSeguir");
-            Button btnDeixarSeguir = (Button) loader.getNamespace().get("btnDeixarSeguir");
-            Button curtir = (Button) loader.getNamespace().get("curtir");
-            Button removerCurtir = (Button) loader.getNamespace().get("removerCurtir");
-            Button comentar = (Button) loader.getNamespace().get("comentar");
-            MenuButton configPost = (MenuButton) loader.getNamespace().get("configPost");
-            MenuItem editar = (MenuItem) loader.getNamespace().get("editar");
-            MenuItem excluir = (MenuItem) loader.getNamespace().get("excluir");
+            Button btnSeguir = (Button) loader.getNamespace().get("btnSeguir"); // pega o botao de seguir do elemento
+            Button btnDeixarSeguir = (Button) loader.getNamespace().get("btnDeixarSeguir"); // pega o botao de deixar de seguir
+            Button curtir = (Button) loader.getNamespace().get("curtir"); // pega o botao de curtir o post do elemento
+            Button removerCurtir = (Button) loader.getNamespace().get("removerCurtir"); // pega o botao de remover curtida do elemento
+            Button comentar = (Button) loader.getNamespace().get("comentar"); // pega o botao de comentar do elemento
+            MenuButton configPost = (MenuButton) loader.getNamespace().get("configPost"); // pega o botao de configuracao do post
+            MenuItem editar = (MenuItem) loader.getNamespace().get("editar"); // pega o botao de editar post
+            MenuItem excluir = (MenuItem) loader.getNamespace().get("excluir"); // pega o botao de excluir post
 
-            Usuario usuarioCriador = feed.consultarUsuarioPorMatriucula(publicacao.getMatriculaCriador());
+            Usuario usuarioCriador = feed.consultarUsuarioPorMatriucula(publicacao.getMatriculaCriador()); // recupera o objeto do usuario criador do post
 
             if(usuarioCriador.getMatricula() == usuarioSessao.getMatricula()) {
-                btnSeguir.setManaged(false);
-                btnSeguir.setVisible(false);
-                btnDeixarSeguir.setManaged(false);
-                btnDeixarSeguir.setVisible(false);
-                configPost.setManaged(true);
-                configPost.setVisible(true);
+                // caso o usuario em sessao seja o criador do post
+                btnSeguir.setManaged(false); // faz os outros elementos desconsiderar o botao de seguir
+                btnSeguir.setVisible(false); // faz o botao de seguir ser invisivel para o usuario
+                btnDeixarSeguir.setManaged(false); // faz os outros elementos desconsiderar o botao de deixar de seguir
+                btnDeixarSeguir.setVisible(false); // faz o botao de deixar de seguir ser invisivel para o usuario
+                configPost.setManaged(true); // faz os outros elementos considerar do menu de configurar o post
+                configPost.setVisible(true); // faz o menu de configuracao do post ser visivel para o usuario
             } else {
-                configPost.setManaged(false);
-                configPost.setVisible(false);
+                configPost.setManaged(false); // faz os outros elementos desconsiderar do menu de configurar o post
+                configPost.setVisible(false); // faz o menu de configuracao do post ser invisivel para o usuario
                 if (usuarioSessao.consultarSeguindo(usuarioCriador)) {
-                    btnSeguir.setManaged(false);
-                    btnSeguir.setVisible(false);
-                    btnDeixarSeguir.setManaged(true);
-                    btnDeixarSeguir.setVisible(true);
+                    // caso o usuario sessao esteja seguindo o criador do post
+                    btnSeguir.setManaged(false); // faz os outros elementos desconsiderar o botao de seguir
+                    btnSeguir.setVisible(false); // faz o botao de seguir ser invisivel para o usuario
+                    btnDeixarSeguir.setManaged(true); // faz os outros elementos considerar o botao de deixar de seguir
+                    btnDeixarSeguir.setVisible(true);  // faz o botao de deixar de seguir ser visivel para o usuario
                 } else {
-                    btnSeguir.setManaged(true);
-                    btnSeguir.setVisible(true);
-                    btnDeixarSeguir.setManaged(false);
-                    btnDeixarSeguir.setVisible(false);
+                    btnSeguir.setManaged(true); // faz os outros elementos considerar o botao de seguir
+                    btnSeguir.setVisible(true); // faz o botao de seguir ser visivel para o usuario
+                    btnDeixarSeguir.setManaged(false); // faz os outros elementos desconsiderar o botao de deixar de seguir
+                    btnDeixarSeguir.setVisible(false); // faz o botao de deixar de seguir ser invisivel para o usuario
                 }
 
             }
 
             if(publicacao.verificarCurtida(usuarioSessao)) {
-                curtir.setManaged(false);
-                curtir.setVisible(false);
-                removerCurtir.setManaged(true);
-                removerCurtir.setVisible(true);
+                curtir.setManaged(false); // faz os outros elementos desconsiderar o botao de curit
+                curtir.setVisible(false); // faz o botao de curtir ser invisivel para o usuario
+                removerCurtir.setManaged(true); // faz os outros elementos considerar o botao de remover a curtida
+                removerCurtir.setVisible(true); // faz o botao de tirar a curtida ser visivel para o usuario
             } else {
-                curtir.setManaged(true);
-                curtir.setVisible(true);
-                removerCurtir.setManaged(false);
-                removerCurtir.setVisible(false);
+                curtir.setManaged(true); // faz os outros elementos considerar o botao de curit
+                curtir.setVisible(true); // faz o botao de curtir ser visivel para o usuario
+                removerCurtir.setManaged(false); // faz os outros elementos desconsiderar o botao de remover a curtida
+                removerCurtir.setVisible(false); // faz o botao de tirar a curtida ser invisivel para o usuario
             }
 
 
@@ -283,87 +288,89 @@ public class ControllerUsuario {
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-            });
+            }); // adiciona o evento no botao de seguir o criador do post
             btnDeixarSeguir.setOnAction(event -> {
                 try {
                     deixarSeguircriador(publicacao.getMatriculaCriador());
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-            });
-
-            editar.setOnAction(event -> abrirModalEditar(publicacao));
-            excluir.setOnAction(event -> abrirModalExcluir(publicacao));
-            curtir.setOnAction(event -> curtir(event, publicacao));
-            removerCurtir.setOnAction(event -> removerCurtir(event, publicacao));
+            }); // adiciona o evento no botao de deixar de seguir o criador do post
+            editar.setOnAction(event -> abrirModalEditar(publicacao)); // adiciona evento no botao de edtiar post
+            excluir.setOnAction(event -> abrirModalExcluir(publicacao)); // adiciona evento no boatao de excluir post
+            curtir.setOnAction(event -> curtir(event, publicacao)); // adicioan evento no botao de curtir post
+            removerCurtir.setOnAction(event -> removerCurtir(event, publicacao)); // adiciona evento de remover a curtida do post
             comentar.setOnAction(event -> {
                 try {
                     abrirModalComentarios(publicacao);
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
-            });
-            postList.getChildren().add(item);
+            }); // adiciona evento no botao de comentar o post
+            postList.getChildren().add(item); // adiciona o elemento no elemento de listar posts recomendados
         }
     }
 
     @FXML
     private void seguirCriador(int matr) throws IOException {
+        // segue o criador do post
         seguir(matr);
     }
 
     @FXML
     private void deixarSeguircriador(int matr) throws IOException {
+        // deixa de seguir o criador do post
         deixarSeguir(matr);
     }
 
     @FXML
     public void curtir(ActionEvent event, Publicacao publicacao) {
+        // curte o post
 
         new Curtida(usuarioSessao.getMatricula()).curtirPublicacao(publicacao);
 
-        Node elemento = (Node) event.getSource();
-        Button curtir = (Button) elemento.getParent().lookup("#curtir");
-        Button removerCurtir = (Button) elemento.getParent().lookup("#removerCurtir");
+        Node elemento = (Node) event.getSource(); // recupera o elemento clicado
+        Button curtir = (Button) elemento.getParent().lookup("#curtir"); // recupera o botao de curtir do elemento
+        Button removerCurtir = (Button) elemento.getParent().lookup("#removerCurtir"); // recupera o botao de remover curtida do elemento
 
-        curtir.setManaged(false);
-        curtir.setVisible(false);
-        removerCurtir.setManaged(true);
-        removerCurtir.setVisible(true);
+        curtir.setManaged(false); // faz os outros elementos desconsiderar o botao de curit
+        curtir.setVisible(false); // faz o botao de curtir ser invisivel para o usuario
+        removerCurtir.setManaged(true); // faz os outros elementos considerar o botao de remover a curtida
+        removerCurtir.setVisible(true); // faz o botao de tirar a curtida ser visivel para o usuario
     }
 
     @FXML
     public void removerCurtir(ActionEvent event, Publicacao publicacao) {
+        // remove a curtida do post
         new Curtida(usuarioSessao.getMatricula()).removerCurtida(publicacao);
 
-        Node elemento = (Node) event.getSource();
-        Button curtir = (Button) elemento.getParent().lookup("#curtir");
-        Button removerCurtir = (Button) elemento.getParent().lookup("#removerCurtir");
+        Node elemento = (Node) event.getSource(); // recupera o elemento clicado
+        Button curtir = (Button) elemento.getParent().lookup("#curtir"); // recupera o botao de curtir do elemento
+        Button removerCurtir = (Button) elemento.getParent().lookup("#removerCurtir"); // recupera o botao de remover curtida do elemento
 
-        curtir.setManaged(true);
-        curtir.setVisible(true);
-        removerCurtir.setManaged(false);
-        removerCurtir.setVisible(false);
+        curtir.setManaged(true); // faz os outros elementos considerar o botao de curit
+        curtir.setVisible(true); // faz o botao de curtir ser visivel para o usuario
+        removerCurtir.setManaged(false); // faz os outros elementos desconsiderar o botao de remover a curtida
+        removerCurtir.setVisible(false); // faz o botao de tirar a curtida ser invisivel para o usuario
     }
 
     @FXML public void abrirModalExcluir(Publicacao publicacao) {
-        modalExcluir.abrirModal();
-        modalExcluir.setPublicacao(publicacao);
-        modalExcluir.setContaSessao(usuarioSessao);
-        modalExcluir.setControllers(mensagemController);
+        // abre o modal para excluir o post
+        modalExcluir.abrirModal(); // chama o controller do modal para abrir
+        modalExcluir.setPublicacao(publicacao); // passa a publicacao para o modal
+        modalExcluir.setControllers(mensagemController); // passa o controller do componente de mensagem para o modal
     }
     @FXML public void abrirModalEditar(Publicacao publicacao) {
-
-        modalEditar.abrirModal();
-        modalEditar.setPublicacao(publicacao);
-        modalEditar.setContaSessao(usuarioSessao);
-        modalEditar.setControllers(mensagemController);
+        // abre o modal para editar o post
+        modalEditar.abrirModal(); // chama o controller do modal para abrir
+        modalEditar.setPublicacao(publicacao); // passa a publicacao para o modal
+        modalEditar.setControllers(mensagemController); // passa o controller do componente de mensagem para o modal
     }
 
     @FXML
     public void abrirModalComentarios(Publicacao publicacao) throws IOException {
-
-        modalComentarios.abrirModal(publicacao, usuarioSessao);
+        // abre o modal dos comentarios do post
+        modalComentarios.abrirModal(publicacao, usuarioSessao); // chama o controller  do modal e passa a publicacao e o usuario em sessao
     }
 
 
@@ -375,6 +382,7 @@ public class ControllerUsuario {
     }
 
     @FXML public void abrir() {
+        // abre a tela de perfil
         status = true;
 
         usuario.setManaged(status);
@@ -382,6 +390,7 @@ public class ControllerUsuario {
     }
 
     @FXML public void fechar() {
+        // fecha a tela de perfil
         status = false;
 
         usuario.setManaged(status);
@@ -389,48 +398,40 @@ public class ControllerUsuario {
     }
 
     @FXML public void seguirPerfil() throws IOException {
+        // segue o perfil
         seguir(usuarioPerfil.getMatricula());
     }
 
     @FXML public void deixarSeguirPerfil() throws IOException {
+        // deixa de seguir o perfil
         deixarSeguir(usuarioPerfil.getMatricula());
 
     }
 
     @FXML
     public void listarCurtidos() throws IOException {
+        // lista os posts curtidos do usuario em sessao
         listPost = "CURTIDOS";
         listarPublicacoes(usuarioSessao.recuperarPublicacoesCurtidas());
     }
 
     @FXML
     public void listarComentadas() throws IOException {
+        // lista os posts comentados do usuario em sessao
         listPost = "COMENTADOS";
         listarPublicacoes(usuarioSessao.recuperarPublicacoesComentadas());
     }
 
     @FXML
     public void listarCriados() throws IOException {
+        // lista os posts criados do usuario em sessao
         listPost = "CRIADOS";
         listarPublicacoes(usuarioSessao.recuperarPublicacoes());
     }
 
-    @FXML
-    public void buscarPublicacoes() throws IOException {
-        ArrayList<Publicacao> publicacoes = new ArrayList<>();
-
-        if(Objects.equals(listPost, "CRIADOS")) {
-            publicacoes = usuarioSessao.recuperarPublicacoes();
-        } else if(Objects.equals(listPost, "COMENTADOS")){
-            publicacoes = usuarioSessao.recuperarPublicacoesComentadas();
-        } else {
-            publicacoes = usuarioSessao.recuperarPublicacoesCurtidas();
-        }
-
-        listarPublicacoes(buscar(publicacoes, inPesquisa.getText()));
-    }
-
     public ArrayList<Publicacao>  buscar(ArrayList<Publicacao> publicacoes, String busca) {
+        // busca as publicacoes com base, caso seja do tipo texto, pelo conteudo, e caso seja do tipo evento, pelo titulo
+
         ArrayList<Publicacao> publicacoesBuscadas = new ArrayList<>();
         PublicacaoEvento evento;
         PublicacaoTexto texto;
@@ -453,13 +454,27 @@ public class ControllerUsuario {
         return publicacoesBuscadas;
     }
 
+    @FXML
+    public void buscarPublicacoes() throws IOException {
+        // define em qual lista de publicacoes vai ocorrer a busca
+        ArrayList<Publicacao> publicacoes = new ArrayList<>();
+
+        if(Objects.equals(listPost, "CRIADOS")) {
+            publicacoes = usuarioSessao.recuperarPublicacoes();
+        } else if(Objects.equals(listPost, "COMENTADOS")){
+            publicacoes = usuarioSessao.recuperarPublicacoesComentadas();
+        } else {
+            publicacoes = usuarioSessao.recuperarPublicacoesCurtidas();
+        }
+
+        listarPublicacoes(buscar(publicacoes, inPesquisa.getText()));
+    }
+
+
 
     private void mostarInfos() {
-        System.out.printf("\nQtd seguidores 1: %d\nQtd seguindos 1: %d\n", usuarioPerfil.getSeguidores().size(), usuarioPerfil.getSeguindos().size());
-
-        usuarioPerfil.atualizarDados();
-
-        System.out.printf("\nQtd seguidores 2: %d\nQtd seguindos 2: %d\n", usuarioPerfil.getSeguidores().size(), usuarioPerfil.getSeguindos().size());
+        // mostra as informacoes do perfil
+        usuarioPerfil.atualizarDados(); // atualiza o numero de seguidores e seguindo
 
         nomeConta.setText(usuarioPerfil.getNome());
         cursoConta.setText(usuarioPerfil.getCurso());
@@ -474,6 +489,8 @@ public class ControllerUsuario {
         semetreConta.setText(usuarioPerfil.getSemestreInicial());
 
         if(usuarioSessao.getMatricula() == usuarioPerfil.getMatricula()) {
+            // caso seja a tela de perfil do usuario em sessao
+
             btnSeguir.setVisible(false);
             btnSeguir.setManaged(false);
             btnDeixarSeguir.setVisible(false);
@@ -507,6 +524,7 @@ public class ControllerUsuario {
     }
 
     public boolean getStatus() {
+        // retorna se a tela esta aberta ou nao
         return status;
     }
 }

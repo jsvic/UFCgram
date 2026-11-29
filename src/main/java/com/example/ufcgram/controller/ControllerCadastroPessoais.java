@@ -12,6 +12,8 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class ControllerCadastroPessoais {
+    // Controller para a pagina dos dados pessoais no Cadastro
+
     @FXML private TextField inNome; // Atributo que referencia o campo nome
     @FXML private TextField inEmail; // Atributo que referencia o campo email
     @FXML private ComboBox<String> inGenero; // Atributo que referencia o campo genero
@@ -21,40 +23,44 @@ public class ControllerCadastroPessoais {
 
     @FXML
     public void initialize() {
+        // Metodo chamado assim que abre o FXML
+
         inIdade.setValueFactory(
                 new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                        10,
-                        100
+                        10, // Idade minima
+                        100 // Idade maxima
 
                 )
-        );
+        ); // Adiciona valor minimo e maximo do campo Idade
 
         inGenero.getItems().addAll(
                 "Masculino",
                 "Feminino",
                 "Não Binário"
-        );
+        ); // Adiciona opcoes do campo genero
 
-        mensagemController.ocultar();
+        mensagemController.ocultar(); // Oculta o componente mensagem
     }
 
     @FXML
     public void abrirCadastroAcademico(ActionEvent event, Usuario usuario) throws IOException {
+        // Metodo chamado para avancar para a proxima tela de cadastro
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource(
                 "/com/example/ufcgram/view/viewCadastroAcademico.fxml"
         )
-        ); // Abre o arquivo FXMl
+        ); // Recupera o arquivo FXML
 
-        Parent root = loader.load();
+        Parent root = loader.load(); // Carrega o arquivo FXML
 
         ControllerCadastroAcademico controller = loader.getController(); // Pega o Controller do FXML
         controller.setConta(usuario); // Passa o objeto Conta para o Controller
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow();
+                .getWindow(); // Pega a janela atual
 
-        stage.getScene().setRoot(root); // Adicionar o FXMl à janela
+        stage.getScene().setRoot(root); // Adicionar o FXMl à janela atual
     }
 
     @FXML
@@ -97,15 +103,14 @@ public class ControllerCadastroPessoais {
         genero = inGenero.getValue();  // Pega o valor do campo Genero
         idade = inIdade.getValue();  // Pega o valor do campo Idade
 
-        Usuario usuario = new Usuario();
-        usuario.setNome(nome);
-        usuario.setEmail(email);
-        usuario.setGenero(genero);
-        usuario.setIdade(idade);
+        Usuario usuario = new Usuario(); // Cria uma instancia de usuario
+        usuario.setNome(nome); // adiciona o valor do campo nome na instancia
+        usuario.setEmail(email); // adiciona o valor do campo email na instancia
+        usuario.setGenero(genero); // adiciona o valor do campo genero na instancia
+        usuario.setIdade(idade); // adiciona o valor do campo idade na instancia
 
         try {
-            System.out.printf("\nInformações:\nnome: %s\nemail: %s\ngenero: %s\nidade: %d\n", nome, email, genero, idade);
-            abrirCadastroAcademico(event, usuario);
+            abrirCadastroAcademico(event, usuario); // Abre a proxima pagina
         } catch (Exception e) {
             String[] msgError= e.getMessage().split(": "); // Seleciona apenas a mensagem necessária para o usuario
             mensagemController.exibir("Erro no Login", msgError[1], "danger"); // Exibe o componente de Mensage com o texto do erro
