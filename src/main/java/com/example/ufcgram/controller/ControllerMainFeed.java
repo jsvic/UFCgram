@@ -14,6 +14,7 @@ import javafx.scene.layout.VBox;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -66,7 +67,9 @@ public class ControllerMainFeed {
 
     @FXML public void listarUsuarios(ArrayList<Publicacao> publicacoesList) throws IOException {
         String itemPublicacao;
-        postList.getChildren().clear(); // limpa todos os posts listadas
+        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm:ss");
+        postList.getChildren().clear(); // remove as publicacoes listadas
         for(Publicacao publicacao: publicacoesList) {
 
             if(Objects.equals(publicacao.getTipo(), "TEXTO")) {
@@ -119,10 +122,10 @@ public class ControllerMainFeed {
                         </Card>
                     """.formatted(texto.getIdPublicacao(),
                         feed.consultarUsuarioPorMatriucula(texto.getMatriculaCriador()).getNome(),
-                        texto.getDataHoraCriacao().toString() ,texto.getTexto(), texto.totalCurtidas(),
+                        "%s - %s".formatted(texto.getDataHoraCriacao().format(formatoData), texto.getDataHoraCriacao().format(formatoHora)) ,texto.getTexto(), texto.totalCurtidas(),
                         texto.totalComentarios()); // cria o elemento do post, inserindo as informacoes do objeto
             } else {
-                PublicacaoEvento evento = (PublicacaoEvento) publicacao; // caso seja do tipo evento, recupera o objeto de evento
+                PublicacaoEvento evento = (PublicacaoEvento) publicacao;
                 itemPublicacao = """
                         <?import javafx.scene.layout.*?>
                         <?import javafx.scene.control.*?>
@@ -180,11 +183,10 @@ public class ControllerMainFeed {
                             </Card>
                     """.formatted(evento.getIdPublicacao(),  evento.getTitulo(),
                         feed.consultarUsuarioPorMatriucula(evento.getMatriculaCriador()).getNome(),
-                        evento.getDataHoraCriacao().toString(),
+                        "%s - %s".formatted(evento.getDataHoraCriacao().format(formatoData), evento.getDataHoraCriacao().format(formatoHora)),
                         evento.getDescricao(), evento.getLocal(), evento.getDataEvento().toString(),
-                        evento.totalCurtidas(), evento.totalCurtidas()); // cria o elemento inserindo as informacoes do objeto
+                        evento.totalCurtidas(), evento.totalComentarios()); // cria o elemento do post, inserindo as informacoes do objeto
             }
-
             FXMLLoader loader = new FXMLLoader(); // cria uma instancia do carregamento do fxml
 
             Parent item = loader.load(
