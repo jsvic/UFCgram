@@ -1,5 +1,7 @@
 package com.example.ufcgram.service;
 
+//Imports
+
 import com.example.ufcgram.model.PublicacaoEvento;
 import com.example.ufcgram.model.PublicacaoTexto;
 import com.example.ufcgram.repository.PublicacaoDAO;

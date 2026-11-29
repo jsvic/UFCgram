@@ -1,7 +1,8 @@
 package com.example.ufcgram.model;
 
-import com.example.ufcgram.service.CadastroPublicacao;
+//Imports
 
+import com.example.ufcgram.service.CadastroPublicacao;
 import java.time.LocalDate;
 
 //Classe PublicacaoTexto: publicação que contém apenas um texto.
@@ -42,6 +43,8 @@ public class PublicacaoTexto extends Publicacao {
         CadastroPublicacao service = new CadastroPublicacao();
         service.editarPublicacaoTexto(this);
     }
+
+    //Sobrescrita dos métodos abstratos de Publicacao.
 
     @Override
     public void criarPublicacao() {

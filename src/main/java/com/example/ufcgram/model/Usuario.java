@@ -1,4 +1,7 @@
 package com.example.ufcgram.model;
+
+//Imports
+
 import com.example.ufcgram.service.Consulta;
 import com.example.ufcgram.service.Login;
 import com.example.ufcgram.service.Seguimento;
@@ -26,6 +29,7 @@ public class Usuario extends Aluno {
     }
 
     //Construtor com parâmetro:
+
     public Usuario(int matr, String nome, String senha, String email,
                    int idade, String curso, String campus, String bio,
                    String semestreInicial, String genero) {
@@ -39,6 +43,8 @@ public class Usuario extends Aluno {
         this.semestreInicial = semestreInicial;
     }
 
+    //Encaminhar as credenciais para o Service
+
     public Usuario fazerLogin() {
         Login contaSessao = new Login();
         return contaSessao.login(getMatricula(), senha);
@@ -47,14 +53,14 @@ public class Usuario extends Aluno {
     //Receber a conta que vai seguir e a conta a ser seguida e passa para o Service
 
     public void seguir(int matriculaSeguido) {
-        //Recebe a conta que vai seguir e a conta a ser seguida e passa para o Service
         Seguimento service = new Seguimento();
         service.seguirUsuario(matricula, matriculaSeguido);
         seguindos.add(new Consulta().buscarContaPorMatricula(matriculaSeguido));
     }
 
+    //Receber a conta que vai deixar de seguir e a conta a ser deixar de ser seguida e passa para o Service
+
     public void deixarSeguir(int matriculaSeguido) {
-        //Recebe a conta que vai deixar de seguir e a conta a ser deixar de ser seguida e passa para o Service
         Seguimento service = new Seguimento();
         service.deixarSeguirUsuario(matricula, matriculaSeguido);
     }
@@ -71,18 +77,21 @@ public class Usuario extends Aluno {
         return false;
     }
 
+    //Retornar quais usuarios o usuario em sessao seguem tambem seguem um determinado perfil
+
     public ArrayList<Usuario> seguidoresComuns(int matrPerfil) {
-        // retorna quais usuarios o usuario em sessao seguem tambem seguem um determinado perfil
         return  new Consulta().buscarSeguidoresComuns(matricula, matrPerfil);
     }
 
+    //Recuperar as publicadas curtidas pelo usuario em sessao
+
     public ArrayList<Publicacao> recuperarPublicacoesCurtidas() {
-        // recupera as publicadas curtidas pelo usuario em sessao
         return new Consulta().recuperarPublicacoesCurtidas(matricula);
     }
 
+    //Recuperar as publicacoes comentadas pelo usuario em sessao
+
     public ArrayList<Publicacao> recuperarPublicacoesComentadas() {
-        // recupera as publicacoes comentadas pelo usuario em sessao
         return new Consulta().recuperarPublicacoesComentadas(matricula);
     }
 

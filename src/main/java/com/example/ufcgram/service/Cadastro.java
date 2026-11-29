@@ -1,4 +1,4 @@
-//Import de bibliotecas
+//Imports
 
 package com.example.ufcgram.service;
 import com.example.ufcgram.model.Usuario;
@@ -38,18 +38,18 @@ public class Cadastro {
 
     public void editarUsuario(Usuario usuario, String senha, String confirmarSenha) {
 
-        // Verifica se uma nova senha foi informada e se a confirmação está correta.
+        //Verifica se uma nova senha foi informada e se a confirmação está correta.
         boolean alterarSenha = contaCadastro.validarSenhaEdicao(senha, confirmarSenha);
 
-        // Só gera um novo hash se o usuário quiser alterar a senha.
+        //Só gera um novo hash se o usuário quiser alterar a senha.
         if (alterarSenha) {
             usuario.setSenha(new SecuritySenha().gerar(senha));
         }
 
-        // Valida os demais dados do usuário.
+        //Valida os demais dados do usuário.
         contaCadastro.validarDados(usuario);
 
-        // Atualiza os dados no banco.
+        //Atualiza os dados no banco.
         dao.update(usuario);
     }
 

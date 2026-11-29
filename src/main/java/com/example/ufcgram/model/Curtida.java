@@ -1,8 +1,9 @@
 package com.example.ufcgram.model;
 
+//Imports
+
 import com.example.ufcgram.service.CadastroInteracao;
 import com.example.ufcgram.service.Consulta;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -29,6 +30,8 @@ public class Curtida extends InteracaoPublicacao {
         super(matriculaUsuario, idPublicacao, dataHoraInteracao);
     }
 
+    //Registrar uma curtida na publicação.
+
     public void curtirPublicacao(Publicacao publicacao) {
         idPublicacao = publicacao.getIdPublicacao();
         //Passa a curtida para o Service, que valida e salva
@@ -37,6 +40,8 @@ public class Curtida extends InteracaoPublicacao {
         //Se o Service não der erro, atualiza a lista de curtidas da publicação
         publicacao.getCurtidas().add(this);
     }
+
+    //Remover uma curtida na publicação.
 
     public void removerCurtida(Publicacao publicacao) {
         idPublicacao = publicacao.getIdPublicacao();

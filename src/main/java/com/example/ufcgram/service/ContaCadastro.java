@@ -1,4 +1,4 @@
-//Import das bibliotecas
+//Imports
 
 package com.example.ufcgram.service;
 import com.example.ufcgram.model.Usuario;
@@ -34,7 +34,8 @@ public class ContaCadastro {
      *Exemplo válido: 2026.1
      */
 
-    // Valida os dados de um usuário, no cadastro e na edição
+    //Validar os dados de um usuário, no cadastro e na edição
+
     public void validarDados(Usuario usuario) {
 
         if (usuario == null) {
@@ -83,6 +84,7 @@ public class ContaCadastro {
     }
 
     //Metodo auxiliar: retorna true se o texto for nulo ou estiver em branco
+
     private boolean vazio(String texto) {
         return texto == null || texto.isBlank();
     }
@@ -96,11 +98,11 @@ public class ContaCadastro {
         }
     }
     public boolean validarSenhaEdicao(String senha, String confirmarSenha) {
-        // Se os dois campos estiverem vazios, mantém a senha atual.
+        //Se os dois campos estiverem vazios, mantém a senha atual.
         if (vazio(senha) && vazio(confirmarSenha)) {
             return false;
         }
-        // Se apenas um campo estiver preenchido, exige os dois.
+        //Se apenas um campo estiver preenchido, exige os dois.
         if (vazio(senha) || vazio(confirmarSenha)) {
             throw new RuntimeException("Erro de validação: Preencha os dois campos de senha");
         }
