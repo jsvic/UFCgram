@@ -1,5 +1,7 @@
 package com.example.ufcgram.repository;
 
+//Imports
+
 import com.example.ufcgram.model.Publicacao;
 import com.example.ufcgram.model.PublicacaoEvento;
 import com.example.ufcgram.model.PublicacaoTexto;
@@ -10,7 +12,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Objects;
 
 //Classe para ligar os valores de Publicacao que estao no BD
 //Os dois tipos de publicação ficam na mesma tabela, diferenciados pela coluna "tipo" (TEXTO ou EVENTO).

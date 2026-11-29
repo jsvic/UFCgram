@@ -1,8 +1,8 @@
 package com.example.ufcgram.model;
 
-import com.example.ufcgram.repository.ContaDAO;
-import com.example.ufcgram.service.Consulta;
+//Imports
 
+import com.example.ufcgram.service.Consulta;
 import java.util.ArrayList;
 
 public class Feed {
@@ -15,7 +15,7 @@ public class Feed {
     public Feed() {
     }
 
-    // Construtor com parâmetro:
+    //Construtor com parâmetro:
 
     public Feed(Usuario usuarioSessao) {
         this.usuarioSessao = usuarioSessao;
@@ -28,7 +28,6 @@ public class Feed {
 
     public Usuario consultarUsuarioPorMatriucula(int matricula) { return new Consulta().buscarContaPorMatricula(matricula);}
     public ArrayList<Usuario> consultarUsuarioPorNome(String nome) { return new Consulta().buscarContaPorNome(nome);}
-
     public ArrayList<Usuario> getUsuariosRecomendados() { return  usuariosRecomendados; }
 
     //Pedir ao Service as publicações recomendadas (guarda em postsRecomendados e retorna a lista)
@@ -37,51 +36,6 @@ public class Feed {
         Consulta service = new Consulta();
         publicacoesRecomendadas = service.recomendarPublicacoes(usuarioSessao.getMatricula());
         return publicacoesRecomendadas;
-    }
-
-    //Buscar no banco de dados a publicação que possui o id informado
-
-    public Publicacao buscarPublicacao(int idPublicacao) {
-        Consulta service = new Consulta();
-        return service.buscarPublicacao(idPublicacao);
-    }
-
-    //Retornar true se a publicação está na lista de publicações recomendadas
-
-    public boolean consultarPublicacao(Publicacao publicacao) {
-        for (Publicacao post : publicacoesRecomendadas) {
-            if (post.getIdPublicacao() == publicacao.getIdPublicacao()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    //Retornar true se o usuário está na lista de contas recomendadas
-
-    public boolean consultarUsuario(Usuario usuario) {
-        for (Usuario conta : usuariosRecomendados) {
-            if (conta.getMatricula() == usuario.getMatricula()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public void adicionarPublicacao(Publicacao publicacao) {
-        publicacoesRecomendadas.add(publicacao);
-    }
-
-    public void removerPublicacao(Publicacao publicacao) {
-        publicacoesRecomendadas.removeIf(post -> post.getIdPublicacao() == publicacao.getIdPublicacao());
-    }
-
-    public void adicionarUsuario(Usuario usuario) {
-        usuariosRecomendados.add(usuario);
-    }
-
-    public void removerUsuario(Usuario usuario) {
-        usuariosRecomendados.removeIf(conta -> conta.getMatricula() == usuario.getMatricula());
     }
 
     //Getters

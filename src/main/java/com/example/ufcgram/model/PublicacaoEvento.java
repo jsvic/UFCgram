@@ -1,7 +1,8 @@
 package com.example.ufcgram.model;
 
-import com.example.ufcgram.service.CadastroPublicacao;
+//Imports
 
+import com.example.ufcgram.service.CadastroPublicacao;
 import java.time.LocalDate;
 
 //Classe PublicacaoEvento: publicação que divulga um evento.
@@ -52,6 +53,8 @@ public class PublicacaoEvento extends Publicacao {
         CadastroPublicacao service = new CadastroPublicacao();
         service.editarPublicacaoEvento(this);
     }
+
+    //Sobrescrita dos métodos abstratos de Publicacao.
 
     @Override
     public void criarPublicacao() {

@@ -1,8 +1,8 @@
 package com.example.ufcgram.repository;
 
-import com.example.ufcgram.model.Usuario;
+//Imports
 
-import javax.xml.transform.Result;
+import com.example.ufcgram.model.Usuario;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

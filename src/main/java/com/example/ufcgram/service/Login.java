@@ -1,8 +1,12 @@
 package com.example.ufcgram.service;
 
+//Imports
+
 import com.example.ufcgram.model.Usuario;
 import com.example.ufcgram.repository.ContaDAO;
 import com.example.ufcgram.security.SecuritySenha;
+
+//Classe responsável pela autenticação: combinar a consulta com o banco de dados com a verificação de senha
 
 public class Login {
 
@@ -19,7 +23,7 @@ public class Login {
             throw new RuntimeException("Senha incorreta");
         }
 
-        // Retorna o usuário caso a autenticação seja bem-sucedida.
+        //Retorna o usuário caso a autenticação seja bem-sucedida.
         return usuario;
     }
 }
