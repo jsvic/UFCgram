@@ -10,24 +10,25 @@ import javafx.scene.layout.VBox;
 import java.time.LocalDate;
 
 public class ControllerCriarPublicacao {
-    @FXML private VBox createPublicacao;
-    @FXML private VBox formEvento;
-    @FXML private VBox formTexto;
+    // controller para a tela de criar post
+    @FXML private VBox createPublicacao;  // elemento pai
+    @FXML private VBox formEvento; // form para um post evento
+    @FXML private VBox formTexto; // form para um post texto
 
-    @FXML ToggleGroup inTipo;
-    @FXML RadioButton rdTexto;
-    @FXML RadioButton rdEvento;
-    @FXML TextArea inTexto;
-    @FXML TextField inTitulo;
-    @FXML TextField inLocal;
-    @FXML DatePicker inData;
-    @FXML TextArea inDescricao;
+    @FXML ToggleGroup inTipo; // campo do tipo
+    @FXML RadioButton rdTexto; // campo da opcao texto
+    @FXML RadioButton rdEvento; // campo da opcao evento
+    @FXML TextArea inTexto; // campo do texto para um post texto
+    @FXML TextField inTitulo; // campo titulo
+    @FXML TextField inLocal; // campo local
+    @FXML DatePicker inData; // campo data
+    @FXML TextArea inDescricao; // campo descricao
 
 
-    private Usuario usuarioSessao;
-    private ControllerNavBar controllerNavBar;
+    private Usuario usuarioSessao; // usuario em sessao
+    private ControllerNavBar controllerNavBar; // controller do componente navbar
 
-    private boolean status = false;
+    private boolean status = false; // status se esta aberto ou fechado
 
     @FXML public void alterarStatus() {
         status = !status;
@@ -37,6 +38,7 @@ public class ControllerCriarPublicacao {
     }
 
     public void fechar() {
+        // fecha a tela de criacao de post
         status = false;
 
         createPublicacao.setManaged(status);
@@ -44,6 +46,7 @@ public class ControllerCriarPublicacao {
     }
 
     public void abrir() {
+        // abre a tela de criacao de post
         status = true;
 
         createPublicacao.setManaged(status);
@@ -51,10 +54,11 @@ public class ControllerCriarPublicacao {
     }
 
     @FXML public void mostrarForm() {
-        Toggle toggle = inTipo.getSelectedToggle();
+        // a partir da opcao selecionada, exibe o form escolhido
+        Toggle toggle = inTipo.getSelectedToggle(); // recupera o elemento da escolha
 
         if(toggle != null) {
-            RadioButton opcao = (RadioButton) toggle;
+            RadioButton opcao = (RadioButton) toggle; // recupera o elemento da opcao
             if(opcao == rdEvento) {
                 mostrarFormEvento();
             } else {
@@ -64,6 +68,7 @@ public class ControllerCriarPublicacao {
     }
 
     @FXML public void mostrarFormTexto() {
+        // esconde o form evento e exibe o texto
         formEvento.setManaged(false);
         formEvento.setVisible(false);
         formTexto.setManaged(true);
@@ -71,6 +76,7 @@ public class ControllerCriarPublicacao {
     }
 
     @FXML public void mostrarFormEvento() {
+        // esconde o form texto e exibe o evento
         formTexto.setManaged(false);
         formTexto.setVisible(false);
         formEvento.setManaged(true);
@@ -78,6 +84,7 @@ public class ControllerCriarPublicacao {
     }
 
     @FXML public void limpar() {
+        // limpa todos os campos
         inTexto.setText("");
         inTitulo.setText("");
         inLocal.setText("");
@@ -86,6 +93,7 @@ public class ControllerCriarPublicacao {
     }
 
     @FXML public void criar() {
+        // cria a publicacao do tipo que o usuario escolheu
         Toggle toggle = inTipo.getSelectedToggle();
         if(toggle != null) {
             RadioButton opcao = (RadioButton) toggle;
@@ -95,38 +103,36 @@ public class ControllerCriarPublicacao {
                 criarTexto();
             }
 
-            controllerNavBar.abrirFeed();
+            controllerNavBar.abrirFeed(); // fecha a pagina e abre a listagem dos posts recomendados
         }
     }
 
     @FXML public void criarEvento() {
+        // cria o post evento
         String titulo, local, descricao;
         LocalDate data;
 
-        titulo = inTitulo.getText();
-        local = inLocal.getText();
-        descricao = inDescricao.getText();
-        data = inData.getValue();
+        titulo = inTitulo.getText(); // recupera o valor do campo titulo
+        local = inLocal.getText(); // recupera o valor do campo local
+        descricao = inDescricao.getText(); // recupera o valor do campo descricao
+        data = inData.getValue(); // recupera o valor do campo data
 
         try {
             PublicacaoEvento publicacao = new PublicacaoEvento(usuarioSessao.getMatricula(), titulo, descricao, local, data);
             publicacao.criarPublicacao();
-            System.out.println("Evento criado.");
             limpar();
             fechar();
         } catch (Exception e) {
             e.printStackTrace();
             System.out.println("Erro ao criar evento." + e.getMessage());
         }
-
-
-        System.out.printf("\nTitulo: %s\nLocal: %s\nDescicao: %s\nData: %s\n", titulo, local, descricao, data);
     }
 
     @FXML public void criarTexto() {
+        // cria o post texto
         String texto;
 
-        texto = inTexto.getText();
+        texto = inTexto.getText(); // recupera o valor do campo texto
 
         try {
             PublicacaoTexto publicacao = new PublicacaoTexto(usuarioSessao.getMatricula(), texto);
@@ -145,12 +151,17 @@ public class ControllerCriarPublicacao {
 
 
     public boolean getStatus() {
+        // retorna se a tela esta aberta ou nao
         return status;
     }
 
     public void setUsuarioSessao(Usuario usuarioSessao) {
+        // recebe o usuario em sessao
         this.usuarioSessao = usuarioSessao;
     }
 
-    public void setControllerNavbar(ControllerNavBar controller) { this.controllerNavBar = controller; }
+    public void setControllerNavbar(ControllerNavBar controller) {
+        // recebe o controller do nav bar
+        this.controllerNavBar = controller;
+    }
 }

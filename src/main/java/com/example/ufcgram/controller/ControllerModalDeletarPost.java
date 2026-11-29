@@ -23,7 +23,6 @@ public class ControllerModalDeletarPost {
     //Controller do componente Mensagem
     @FXML private ControllerMensagem mensagemController;
 
-    private Usuario usuarioSessao;
     private Publicacao publicacao;
 
     @FXML public void initialize() {
@@ -32,9 +31,6 @@ public class ControllerModalDeletarPost {
         modalBox.setOnClose((e) -> modalPane.hide());
     }
 
-    public void setContaSessao(Usuario usuarioSessao) {
-        this.usuarioSessao = usuarioSessao;
-    }
     public void setPublicacao(Publicacao publicacao) { this.publicacao = publicacao; }
     public void setControllers(ControllerMensagem mensagemController) {
         this.mensagemController = mensagemController;
@@ -50,17 +46,14 @@ public class ControllerModalDeletarPost {
         // Metodo chamado pelo botao excluir no modal
 
         try {
-            //Chama o Model, que verifica a confirmacao e passa a matricula para o Service
-            publicacao.excluirPublicacao();
-            mensagemController.exibir("Sucesso", "Publicação Excluida", "accent");
-            modalPane.hide();
+            publicacao.excluirPublicacao(); // exclui a publicacao enviada
+            mensagemController.exibir("Sucesso", "Publicação Excluida", "accent"); // retorna para o usuario que deu certo
+            modalPane.hide(); // fecha o modal
         } catch (Exception e) {
             //Retorna o resultado (erro) pelo mensagemController
             mensagemController.exibir("Erro ao Excluir", extrairMensagem(e), "danger");
             return; // A conta nao foi excluida: continua no modal
         }
-
-        modalPane.hide();
     }
 
     private String extrairMensagem(Exception e) {

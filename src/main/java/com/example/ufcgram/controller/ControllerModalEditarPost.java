@@ -21,44 +21,41 @@ public class ControllerModalEditarPost {
     private ModalPane modalPane; // Referencia o fundo do modal
     @FXML private ModalBox modalBox; // Referencia o conteudo do modal
 
-    @FXML private VBox formEvento;
-    @FXML private VBox formTexto;
+    @FXML private VBox formEvento; // recupera o form para post evento
+    @FXML private VBox formTexto; // recupera o form para post texto
 
     @FXML
-    TextArea inTexto;
+    TextArea inTexto; // recupera o campo texto, para post texto
     @FXML
-    TextField inTitulo;
-    @FXML TextField inLocal;
-    @FXML DatePicker inData;
-    @FXML TextArea inDescricao;
+    TextField inTitulo; // recupera o campo titulo
+    @FXML TextField inLocal; // recupera o campo local
+    @FXML DatePicker inData; // recupera o campo data
+    @FXML TextArea inDescricao; // recupera o campo descricao
 
     //Controller do componente Mensagem
     @FXML private ControllerMensagem mensagemController;
 
-    private Usuario usuarioSessao;
-    private Publicacao publicacao;
+    private Publicacao publicacao; // publicacao a ser editada
 
     @FXML public void initialize() {
         // Metodo que executa assim que o FXMl é iniciado
 
-        modalBox.setOnClose((e) -> modalPane.hide());
-    }
-
-    public void setContaSessao(Usuario usuarioSessao) {
-        this.usuarioSessao = usuarioSessao;
+        modalBox.setOnClose((e) -> modalPane.hide()); // quando o usuario clicar no "x", fecha o modal
     }
 
     public void setControllers(ControllerMensagem mensagemController) {
+        // recupera o controller da mensagem
         this.mensagemController = mensagemController;
     }
 
     public void setPublicacao(Publicacao publicacao) {
+        // recebe a publicacao
         this.publicacao = publicacao;
-        mostrarInfo();
+        mostrarInfo(); // mostra as informacoes nos campos
         if(Objects.equals(publicacao.getTipo(), "TEXTO")) {
-            mostrarFormTexto();
+            mostrarFormTexto(); // mostra o form para publicacao texto
         } else {
-            mostrarFormEvento();
+            mostrarFormEvento(); // mostra o form para publicacao evento
         }
     }
 
@@ -87,6 +84,7 @@ public class ControllerModalEditarPost {
     }
 
     @FXML public void mostrarFormTexto() {
+        // esconde o form tipo evento e mostra o form texto
         formEvento.setManaged(false);
         formEvento.setVisible(false);
         formTexto.setManaged(true);
@@ -94,6 +92,7 @@ public class ControllerModalEditarPost {
     }
 
     @FXML public void mostrarFormEvento() {
+        // esconde o form tipo texto e mostra o from evento
         formTexto.setManaged(false);
         formTexto.setVisible(false);
         formEvento.setManaged(true);
@@ -101,16 +100,19 @@ public class ControllerModalEditarPost {
     }
 
     @FXML public void editar() throws IOException {
+        // edita o post
         if(Objects.equals(publicacao.getTipo(), "TEXTO")) {
-            editarTexto();
+            editarTexto(); // caso o post seja do tipo texto
         } else {
-            editarEvento();
+            editarEvento(); // caso o post seja do tipo evento
         }
 
-        modalPane.hide();
+        modalPane.hide(); // fecha a janela apos a atualizacao
     }
 
     @FXML public void editarEvento() {
+        // atualiza o post tipo evento
+
         String titulo, local, descricao;
         LocalDate data;
 
@@ -120,41 +122,43 @@ public class ControllerModalEditarPost {
         data = inData.getValue();
 
         try {
+            // cria o objeto publicacao evento com as informacoes dos campos
             PublicacaoEvento evento = (PublicacaoEvento) publicacao;
             evento.setTitulo(titulo);
             evento.setLocal(local);
             evento.setDescricao(descricao);
             evento.setDataEvento(data);
 
-            publicacao.editarPublicacao();
-            mensagemController.exibir("Editado", "Publicação Evento Editado", "accent");
-            mostrarInfo();
+            publicacao.editarPublicacao(); // realiza a edicao
+            mensagemController.exibir("Editado", "Publicação Evento Editado", "accent"); // retorna para o usuario que foi editado
         } catch (Exception e) {
-            mensagemController.exibir("Erro", extrairMensagem(e), "danger");
+            mensagemController.exibir("Erro", extrairMensagem(e), "danger"); // retorna a excessao pro usuario
         }
 
-
-        System.out.printf("\nTitulo: %s\nLocal: %s\nDescicao: %s\nData: %s\n", titulo, local, descricao, data);
     }
 
     @FXML public void editarTexto() {
+        // atualiza o post tipo texto
 
         try {
+            // cria o objeto publicacao texto com as informacoes dos campos
             PublicacaoTexto texto = (PublicacaoTexto) publicacao;
             texto.setTexto(inTexto.getText());
-            texto.editarPublicacao();
-            mensagemController.exibir("Editado", "Publicação Texto Editado", "accent");
-            mostrarInfo();
+            texto.editarPublicacao(); // realiza a edicao
+            mensagemController.exibir("Editado", "Publicação Texto Editado", "accent"); // retorna para o usuario que foi editado
         } catch (Exception e) {
-            mensagemController.exibir("Erro", extrairMensagem(e), "danger");
+            mensagemController.exibir("Erro", extrairMensagem(e), "danger"); // retorna a excessao pro usuario
         }
     }
 
     @FXML public void mostrarInfo() {
+        // mostra as informacoes do post no campo
         if(Objects.equals(publicacao.getTipo(), "TEXTO")) {
+            // caso seja do tipo texto
             PublicacaoTexto texto = (PublicacaoTexto) publicacao;
             inTexto.setText(texto.getTexto());
         } else {
+            // caso seja do tipo evento
             PublicacaoEvento evento = (PublicacaoEvento)  publicacao;
             inTitulo.setText(evento.getTitulo());
             inLocal.setText(evento.getLocal());

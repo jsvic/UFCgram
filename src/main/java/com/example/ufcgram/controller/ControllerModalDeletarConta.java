@@ -23,15 +23,17 @@ public class ControllerModalDeletarConta {
     //Controller do componente Mensagem
     @FXML private ControllerMensagem mensagemController;
 
-    private Usuario usuarioSessao;
+    private Usuario usuarioSessao; // usuario em sessao
 
     @FXML public void initialize() {
         // Metodo que executa assim que o FXMl é iniciado
 
-        modalBox.setOnClose((e) -> modalPane.hide());
+        modalBox.setOnClose((e) -> modalPane.hide()); // quando o usuario clicar no "x", fecha o modal
     }
 
     public void setContaSessao(Usuario usuarioSessao) {
+        // recebe o usuario em sessao
+
         this.usuarioSessao = usuarioSessao;
     }
 
@@ -44,17 +46,16 @@ public class ControllerModalDeletarConta {
         )
         ); // Abre o arquivo FXMl
 
-        Parent root = loader.load();
+        Parent root = loader.load(); // carrega o FXML
 
-        System.out.printf("\nConta Sessao (Modal Deletar): %d", usuarioSessao.getMatricula());
         ControllerLogin controller = loader.getController(); // Pega o Controller do FXML
         controller.abrirMensagemExcluir(); // Passa o objeto Conta para o Controller
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow();
+                .getWindow(); // pega a janela atual
 
-        stage.getScene().setRoot(root); // Adicionar o FXMl à janela
+        stage.getScene().setRoot(root); // Adicionar o FXMl à janela atual
     }
 
     @FXML public void abrirModal() {

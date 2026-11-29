@@ -20,11 +20,6 @@ public class ControllerLogin {
     private PasswordField inSenha; // Referencia o campo senha
 
     @FXML
-    private Label matrErrorLabel; // Mensagem de erro do campo matricula
-    @FXML
-    private Label senhaErrorLabel; // Mensagem de erro do campo senha
-
-    @FXML
     private ControllerMensagem mensagemController; // Cria um objeto para o Controller do Message
 
     private final Usuario usuario = new Usuario(); // Cria um objeto do model Conta
@@ -75,13 +70,13 @@ public class ControllerLogin {
                 getClass().getResource(
                         "/com/example/ufcgram/view/viewCadastroPessoais.fxml"
                 )
-        );
+        ); // Recupera o arquivo FXML
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow();
+                .getWindow(); // Obtem a janela atual
 
-        stage.getScene().setRoot(root);
+        stage.getScene().setRoot(root); // Insere o FXML na fanela atual
     }
 
     @FXML
@@ -89,9 +84,9 @@ public class ControllerLogin {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(
                 "/com/example/ufcgram/view/viewFeed.fxml"
         )
-        ); // Abre o arquivo FXMl
+        ); // Recupera o arquivo FXML
 
-        Parent root = loader.load();
+        Parent root = loader.load(); // Carrega o arquivo FXML
 
         ControllerFeed controller = loader.getController(); // Pega o Controller do FXML
         controller.setContaSessao(usuario); // Passa o objeto Conta para o Controller
@@ -99,7 +94,7 @@ public class ControllerLogin {
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow();
+                .getWindow(); // Obtem a janela atual
 
         stage.getScene().setRoot(root); // Adicionar o FXMl à janela
     }
@@ -122,21 +117,17 @@ public class ControllerLogin {
             usuarioSessao = usuario.fazerLogin(); // Chamando o metodo de criar conta
             abrirFeed(event, usuarioSessao); // Caso a matricula e a senha estejam corretas, é redirecionado para a tela do Feed
         } catch (Exception e) {
-
-            System.out.println("\nErro durante o login:");
-            e.printStackTrace();
-
-            String mensagemErro = e.getMessage();
+            String mensagemErro = e.getMessage(); // Obtem a mensagem de erro
 
             if (mensagemErro == null || mensagemErro.isBlank()) {
-                mensagemErro = "Ocorreu um erro inesperado durante o login.";
+                mensagemErro = "Ocorreu um erro inesperado durante o login."; // Caso nao seja um erro personalizado
             }
 
             mensagemController.exibir(
                     "Erro no Login",
                     mensagemErro,
                     "danger"
-            );
+            ); // Chama o componente mensagem e adiciona as informacoes de erro no login
         }
     }
 }
