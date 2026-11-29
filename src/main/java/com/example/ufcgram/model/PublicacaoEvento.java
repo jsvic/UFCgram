@@ -4,6 +4,7 @@ package com.example.ufcgram.model;
 
 import com.example.ufcgram.service.CadastroPublicacao;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 //Classe PublicacaoEvento: publicação que divulga um evento.
 
@@ -32,7 +33,7 @@ public class PublicacaoEvento extends Publicacao {
 
     //Construtor para uma publicação que veio do banco de dados:
 
-    public PublicacaoEvento(int idPublicacao, String tipo, int matriculaCriador, LocalDate dataHoraCriacao, String titulo, String descricao, String local, LocalDate dataEvento) {
+    public PublicacaoEvento(int idPublicacao, String tipo, int matriculaCriador, LocalDateTime dataHoraCriacao, String titulo, String descricao, String local, LocalDate dataEvento) {
         super(idPublicacao, tipo, matriculaCriador, dataHoraCriacao);
         this.titulo = titulo;
         this.descricao = descricao;

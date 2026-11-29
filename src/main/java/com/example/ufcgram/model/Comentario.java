@@ -4,13 +4,14 @@ package com.example.ufcgram.model;
 
 import com.example.ufcgram.service.CadastroInteracao;
 import com.example.ufcgram.service.Consulta;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 //Classe Comentario: comentário de um usuário em uma publicação.
 
 public class Comentario extends InteracaoPublicacao {
     private int idComentario;
     private String texto;
+    private LocalDateTime dataHoraInteracao;
 
     //Construtor sem parâmetro:
 
@@ -27,7 +28,7 @@ public class Comentario extends InteracaoPublicacao {
 
     //Construtor para um comentário que veio do banco de dados:
 
-    public Comentario(int idComentario,  int matriculaUsuario, int idPublicacao, LocalDate dataHoraInteracao, String texto) {
+    public Comentario(int idComentario,  int matriculaUsuario, int idPublicacao, LocalDateTime dataHoraInteracao, String texto) {
         super(matriculaUsuario, idPublicacao, dataHoraInteracao);
         this.idComentario = idComentario;
         this.texto = texto;

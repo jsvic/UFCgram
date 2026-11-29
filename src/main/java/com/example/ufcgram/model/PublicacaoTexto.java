@@ -3,7 +3,7 @@ package com.example.ufcgram.model;
 //Imports
 
 import com.example.ufcgram.service.CadastroPublicacao;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 //Classe PublicacaoTexto: publicação que contém apenas um texto.
 
@@ -25,7 +25,7 @@ public class PublicacaoTexto extends Publicacao {
 
     //Construtor para montar uma publicação que veio do banco de dados:
 
-    public PublicacaoTexto(int idPublicacao, String tipo, int matriculaCriador, LocalDate dataHoraCriacao, String texto) {
+    public PublicacaoTexto(int idPublicacao, String tipo, int matriculaCriador, LocalDateTime dataHoraCriacao, String texto) {
         super(idPublicacao, tipo, matriculaCriador, dataHoraCriacao);
         this.texto = texto;
     }

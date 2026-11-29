@@ -162,7 +162,7 @@ public class ControllerModalEditarPost {
             PublicacaoEvento evento = (PublicacaoEvento)  publicacao;
             inTitulo.setText(evento.getTitulo());
             inLocal.setText(evento.getLocal());
-            inData.setValue(evento.getDataHoraCriacao());
+            inData.setValue(evento.getDataEvento());
             inDescricao.setText(evento.getDescricao());
         }
     }

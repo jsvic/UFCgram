@@ -3,7 +3,7 @@ package com.example.ufcgram.model;
 //Imports
 
 import com.example.ufcgram.service.CadastroPublicacao;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 //Classe Abstrata Publicacao
@@ -13,7 +13,7 @@ public abstract class Publicacao {
     protected int idPublicacao;
     private String tipo;
     protected int matriculaCriador;
-    protected LocalDate dataHoraCriacao;
+    protected LocalDateTime dataHoraCriacao;
     protected ArrayList<Comentario> comentarios = new ArrayList<>();
     protected ArrayList<Curtida> curtidas = new ArrayList<>();
 
@@ -30,7 +30,7 @@ public abstract class Publicacao {
 
     //Construtor usado para montar uma publicação que veio do banco de dados:
 
-    public Publicacao(int idPublicacao, String tipo, int matriculaCriador, LocalDate dataHoraCriacao) {
+    public Publicacao(int idPublicacao, String tipo, int matriculaCriador, LocalDateTime dataHoraCriacao) {
         this.idPublicacao = idPublicacao;
         this.tipo = tipo;
         this.matriculaCriador = matriculaCriador;
@@ -86,7 +86,7 @@ public abstract class Publicacao {
     public int getMatriculaCriador() {
         return matriculaCriador;
     }
-    public LocalDate getDataHoraCriacao() {
+    public LocalDateTime getDataHoraCriacao() {
         return dataHoraCriacao;
     }
     public ArrayList<Comentario> getComentarios() {
@@ -107,7 +107,7 @@ public abstract class Publicacao {
     public void setMatriculaCriador(int matriculaCriador) {
         this.matriculaCriador = matriculaCriador;
     }
-    public void setDataHoraCriacao(LocalDate dataHoraCriacao) {
+    public void setDataHoraCriacao(LocalDateTime dataHoraCriacao) {
         this.dataHoraCriacao = dataHoraCriacao;
     }
     public void setComentarios(ArrayList<Comentario> comentarios) {
