@@ -3,6 +3,8 @@ package com.example.ufcgram.model;
 //Imports
 
 import com.example.ufcgram.service.CadastroPublicacao;
+import com.example.ufcgram.service.Consulta;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
@@ -53,12 +55,14 @@ public abstract class Publicacao {
     //Retornar a quantidade de comentários associados à publicação.
 
     public int totalComentarios() {
+        new Consulta().carregarInteracoes(this);
         return comentarios.size();
     }
 
     //Retornar a quantidade de curtidas associadas à publicação.
 
     public int totalCurtidas() {
+        new Consulta().carregarInteracoes(this);
         return curtidas.size();
     }
 
