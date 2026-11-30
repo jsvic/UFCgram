@@ -19,10 +19,10 @@ public class Feed {
 
     public Feed(Usuario usuarioSessao) {
         this.usuarioSessao = usuarioSessao;
-        recomendarContas();
+        recomendarUsuario();
     }
 
-    public void recomendarContas(){
+    public void recomendarUsuario(){
          usuariosRecomendados = new Consulta().recomendarContas(usuarioSessao.getMatricula());
     }
 

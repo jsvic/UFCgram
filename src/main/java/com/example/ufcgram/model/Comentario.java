@@ -11,7 +11,6 @@ import java.time.LocalDateTime;
 public class Comentario extends InteracaoPublicacao {
     private int idComentario;
     private String texto;
-    private LocalDateTime dataHoraInteracao;
 
     //Construtor sem parâmetro:
 
