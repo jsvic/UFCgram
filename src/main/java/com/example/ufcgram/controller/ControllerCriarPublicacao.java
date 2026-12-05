@@ -119,7 +119,7 @@ public class ControllerCriarPublicacao {
 
         try {
             PublicacaoEvento publicacao = new PublicacaoEvento(usuarioSessao.getMatricula(), titulo, descricao, local, data);
-            publicacao.criarPublicacao();
+            publicacao.divulgar(); //uso da interface
             limpar();
             fechar();
         } catch (Exception e) {
@@ -136,7 +136,7 @@ public class ControllerCriarPublicacao {
 
         try {
             PublicacaoTexto publicacao = new PublicacaoTexto(usuarioSessao.getMatricula(), texto);
-            publicacao.criarPublicacao();
+            publicacao.divulgar(); //uso da interface
             System.out.println("Publicação criada.");
 
             limpar();

@@ -30,30 +30,18 @@ public class PublicacaoTexto extends Publicacao {
         this.texto = texto;
     }
 
-    //Passa a publicação para o Service, que valida e salva
+    //Sobrescrita dos métodos abstratos de Publicacao.
 
-    public void criarPublicacaoTexto() {
+    @Override
+    public void divulgar() {
         CadastroPublicacao service = new CadastroPublicacao();
         service.criarPublicacaoTexto(this);
     }
 
-    //Passar a publicação para o Service
-
-    public void editarPublicacaoTexto() {
+    @Override
+    public void editarDivulgacao() {
         CadastroPublicacao service = new CadastroPublicacao();
         service.editarPublicacaoTexto(this);
-    }
-
-    //Sobrescrita dos métodos abstratos de Publicacao.
-
-    @Override
-    public void criarPublicacao() {
-        criarPublicacaoTexto();
-    }
-
-    @Override
-    public void editarPublicacao() {
-        editarPublicacaoTexto();
     }
 
     //Getter

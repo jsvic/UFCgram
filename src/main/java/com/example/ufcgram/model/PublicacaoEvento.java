@@ -41,30 +41,18 @@ public class PublicacaoEvento extends Publicacao {
         this.dataEvento = dataEvento;
     }
 
-    //Passar a publicação para o Service, que valida e salva
+    //Sobrescrita dos métodos abstratos de Publicacao.
 
-    public void criarPublicacaoEvento() {
+    @Override
+    public void divulgar() {
         CadastroPublicacao service = new CadastroPublicacao();
         service.criarPublicacaoEvento(this);
     }
 
-    //Passa a publicação para o Service
-
-    public void editarPublicacaoEvento() {
+    @Override
+    public void editarDivulgacao() {
         CadastroPublicacao service = new CadastroPublicacao();
         service.editarPublicacaoEvento(this);
-    }
-
-    //Sobrescrita dos métodos abstratos de Publicacao.
-
-    @Override
-    public void criarPublicacao() {
-        criarPublicacaoEvento();
-    }
-
-    @Override
-    public void editarPublicacao() {
-        editarPublicacaoEvento();
     }
 
     //Getters

@@ -129,8 +129,8 @@ public class ControllerModalComentarios {
     @FXML
     public void comentar() throws IOException {
         // cria um comentario
-        Comentario comentario = new Comentario(usuarioSessao.getMatricula(), inComentario.getText()); // cria um objeto comentario com as informacoes da conta em sessao e do campo do comentario
-        comentario.comentarPublicacao(publicacao); // cria um novo comentario
+        Comentario comentario = new Comentario(usuarioSessao.getMatricula(), inComentario.getText(), publicacao); // cria um objeto comentario com as informacoes da conta em sessao e do campo do comentario
+        comentario.divulgar(); // cria um novo comentario através da interface divulgar
 
         listarComentario(publicacao.getComentarios()); // lista os comentarios novamente
         limpar(); // limpa o campo do conteudo do comentario
@@ -163,7 +163,8 @@ public class ControllerModalComentarios {
     public void editarComentario(TextArea textComentario, Comentario comentario, Button editar, Button cancelar) {
         // altera o valor do conteudo do comentario
         comentario.setTexto(textComentario.getText()); // muda o valor do texto do comentario pelo valor do campo inserido pelo usuario
-        comentario.editarComentario(publicacao);
+        comentario.setPublicacao(publicacao); //o comentario vem sem publicacao do banco de dados, para isso o set
+        comentario.editarDivulgacao(); //edita comentario com interface
 
         desabilitarEdicao(comentario, textComentario, editar, cancelar); // desabilita a edicao
     }
@@ -171,7 +172,9 @@ public class ControllerModalComentarios {
     @FXML
     public void excluirComentario(Comentario comentario) throws IOException {
         // remove um comentario
-        listarComentario(comentario.removerComentario(publicacao).getComentarios()); // lista os comentarios ja com o comentario excluido
+        comentario.setPublicacao(publicacao);
+        comentario.excluirDivulgacao();
+        listarComentario(publicacao.getComentarios()); // lista os comentarios ja com o comentario excluido
     }
 
     @FXML

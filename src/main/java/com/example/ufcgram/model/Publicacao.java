@@ -11,7 +11,7 @@ import java.util.ArrayList;
 //Classe Abstrata Publicacao
 //PublicacaoTexto e PublicacaoEvento herdam esta classe.
 
-public abstract class Publicacao {
+public abstract class Publicacao implements Divulgacao {
     protected int idPublicacao;
     private String tipo;
     protected int matriculaCriador;
@@ -39,17 +39,19 @@ public abstract class Publicacao {
         this.dataHoraCriacao = dataHoraCriacao;
     }
 
-    //Métodos abstratos:
+    //Implementação da interface Divulgacao
 
-    public abstract void criarPublicacao();
+    @Override
+    public abstract void divulgar();
 
-    public abstract void editarPublicacao();
+    @Override
+    public abstract void editarDivulgacao();
 
-    //Passar o id e o criador para o Service (só o criador pode excluir a própria publicação)
-
-    public void excluirPublicacao() {
+    @Override
+    public Publicacao excluirDivulgacao(){
         CadastroPublicacao service = new CadastroPublicacao();
         service.excluirPublicacao(idPublicacao, matriculaCriador);
+        return null;
     }
 
     //Retornar a quantidade de comentários associados à publicação.
