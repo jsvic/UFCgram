@@ -46,7 +46,7 @@ public class ControllerModalDeletarPost {
         // Metodo chamado pelo botao excluir no modal
 
         try {
-            publicacao.excluirPublicacao(); // exclui a publicacao enviada
+            publicacao.excluirDivulgacao(); // exclui a publicacao enviada com uso de interface
             mensagemController.exibir("Sucesso", "Publicação Excluida", "accent"); // retorna para o usuario que deu certo
             modalPane.hide(); // fecha o modal
         } catch (Exception e) {

@@ -8,9 +8,11 @@ import java.time.LocalDateTime;
 
 //Classe Comentario: comentário de um usuário em uma publicação.
 
-public class Comentario extends InteracaoPublicacao {
+public class Comentario extends InteracaoPublicacao implements Divulgacao {
     private int idComentario;
     private String texto;
+    private LocalDateTime dataHoraInteracao;
+    private Publicacao publicacao;
 
     //Construtor sem parâmetro:
 
@@ -20,9 +22,10 @@ public class Comentario extends InteracaoPublicacao {
 
     //Construtor para criar um comentário novo:
 
-    public Comentario(int matriculaUsuario, String texto) {
+    public Comentario(int matriculaUsuario, String texto, Publicacao publicacao) {
         super(matriculaUsuario);
         this.texto = texto;
+        this.publicacao = publicacao;
     }
 
     //Construtor para um comentário que veio do banco de dados:
@@ -33,11 +36,11 @@ public class Comentario extends InteracaoPublicacao {
         this.texto = texto;
     }
 
-    //Registrar uma comentário na publicação.
+    //Interface:
 
-    public void comentarPublicacao(Publicacao publicacao) {
+    @Override
+    public void divulgar(){
         idPublicacao = publicacao.getIdPublicacao();
-
         //Passar o comentário para o Service, que valida e salva
         CadastroInteracao service = new CadastroInteracao();
         service.comentar(this);
@@ -45,9 +48,8 @@ public class Comentario extends InteracaoPublicacao {
         new Consulta().carregarInteracoes(publicacao);
     }
 
-    //Encaminhar uma edição de comentário para o Service.
-
-    public void editarComentario(Publicacao publicacao) {
+    @Override
+    public void editarDivulgacao(){
         idPublicacao = publicacao.getIdPublicacao();
         //Passa o comentário para o Service, que valida e atualiza
         CadastroInteracao service = new CadastroInteracao();
@@ -60,9 +62,8 @@ public class Comentario extends InteracaoPublicacao {
         }
     }
 
-    //Remover um comentário na publicação.
-
-    public Publicacao removerComentario(Publicacao publicacao) {
+    @Override
+    public Publicacao excluirDivulgacao(){
         idPublicacao = publicacao.getIdPublicacao();
         //Passa o comentário para o Service, que valida e remove
         CadastroInteracao service = new CadastroInteracao();
@@ -80,6 +81,7 @@ public class Comentario extends InteracaoPublicacao {
     public String getTexto() {
         return texto;
     }
+    public Publicacao getPublicacao() { return publicacao; }
 
     //Setters
 
@@ -89,4 +91,5 @@ public class Comentario extends InteracaoPublicacao {
     public void setTexto(String texto) {
         this.texto = texto;
     }
+    public void setPublicacao(Publicacao publicacao) { this.publicacao = publicacao; }
 }

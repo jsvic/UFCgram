@@ -129,7 +129,7 @@ public class ControllerModalEditarPost {
             evento.setDescricao(descricao);
             evento.setDataEvento(data);
 
-            publicacao.editarPublicacao(); // realiza a edicao
+            publicacao.editarDivulgacao(); // realiza a edicao usando interface
             mensagemController.exibir("Editado", "Publicação Evento Editado", "accent"); // retorna para o usuario que foi editado
         } catch (Exception e) {
             mensagemController.exibir("Erro", extrairMensagem(e), "danger"); // retorna a excessao pro usuario
@@ -144,7 +144,7 @@ public class ControllerModalEditarPost {
             // cria o objeto publicacao texto com as informacoes dos campos
             PublicacaoTexto texto = (PublicacaoTexto) publicacao;
             texto.setTexto(inTexto.getText());
-            texto.editarPublicacao(); // realiza a edicao
+            texto.editarDivulgacao(); // realiza a edicao usando interface
             mensagemController.exibir("Editado", "Publicação Texto Editado", "accent"); // retorna para o usuario que foi editado
         } catch (Exception e) {
             mensagemController.exibir("Erro", extrairMensagem(e), "danger"); // retorna a excessao pro usuario
