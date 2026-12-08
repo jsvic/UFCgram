@@ -22,7 +22,7 @@ public class ControllerHeaderFeed {
     }
 
     @FXML
-    public void abrirConfiguracao(ActionEvent event) throws IOException {
+    public void abrirConfiguracao(MouseEvent event) throws IOException {
         // metodo para mudar a pagina para Configuracao da conta
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource(

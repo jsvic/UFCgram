@@ -7,14 +7,15 @@
 <?import javafx.scene.layout.*?>
 
 <?import atlantafx.base.controls.Card?>
+<?import javafx.geometry.Insets?>
 <VBox xmlns="http://javafx.com/javafx"
-        xmlns:fx="http://javafx.com/fxml"
-        managed="false"
-        visible="false"
+      xmlns:fx="http://javafx.com/fxml"
+      managed="false"
+      visible="false"
       stylesheets="@../../style/createPublicacao.css"
       styleClass="createPublicacao"
-        fx:controller="com.example.ufcgram.controller.ControllerCriarPublicacao"
-        fx:id="createPublicacao"
+      fx:controller="com.example.ufcgram.controller.ControllerCriarPublicacao"
+      fx:id="createPublicacao"
            >
         <Card>
             <header>

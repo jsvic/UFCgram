@@ -6,6 +6,8 @@ import com.example.ufcgram.model.Comentario;
 import com.example.ufcgram.model.Curtida;
 import com.example.ufcgram.repository.ComentarioDAO;
 import com.example.ufcgram.repository.CurtidaDAO;
+import com.example.ufcgram.validation.ValidarInteracao;
+
 import java.time.LocalDateTime;
 
 //Classe responsável pelas ações principais das interações (curtir, descurtir e comentar)
@@ -20,7 +22,7 @@ public class CadastroInteracao {
 
     //Instanciar para validar os dados antes de enviar ao banco de dados
 
-    private ValidacaoPublicacao validacao = new ValidacaoPublicacao();
+    private ValidarInteracao validacao = new ValidarInteracao();
 
     //Metodo chamado pelo Model
 

@@ -34,7 +34,7 @@ public class ControllerConfiguracao {
 
     @FXML private ControllerHeaderFeed headerFeedController; // Referencia o Controller do Header
     @FXML private ControllerMensagem mensagemController; // Referencia o Controller do Mesagem
-    @FXML private ControllerModalDeletarConta modalController;
+    @FXML private ControllerModalDeletarConta modalController; // Referencia o Controller do modal de deletar conta
 
     @FXML private Button btnEdicao; // Referencia o botao de edicao
 
@@ -53,9 +53,21 @@ public class ControllerConfiguracao {
         );
 
         inGenero.getItems().addAll( // Adiciona o valor do campo Genero
-                "Masculino",
-                "Feminino",
-                "Não Binário"
+                "Homem cisgênero",
+                "Mulher cisgênero",
+                "Homem trans",
+                "Mulher trans",
+                "Pessoa não binária",
+                "Pessoa agênero",
+                "Pessoa bigênero",
+                "Pessoa de gênero fluido",
+                "Pessoa demigênero",
+                "Pessoa pangênero",
+                "Pessoa gênero neutro",
+                "Pessoa gênero queer",
+                "Travesti",
+                "Identidade de gênero não listada",
+                "Prefiro não informar"
         );
 
 
@@ -207,6 +219,7 @@ public class ControllerConfiguracao {
 
     @FXML public void abrirModal() {
         modalController.setContaSessao(usuarioSessao);
+        modalController.setControllerMensagem(mensagemController);
         modalController.abrirModal();
     }
 
@@ -215,7 +228,6 @@ public class ControllerConfiguracao {
 
         this.usuarioSessao = usuarioSessao;
         headerFeedController.setContaSessao(usuarioSessao); // Adiciona a conta em sessao no componente do Header
-        System.out.printf("\nConta Sessao (Configuracao): %d", usuarioSessao.getMatricula());
         valoresPadrao();
     }
 
@@ -271,7 +283,6 @@ public class ControllerConfiguracao {
             disableInput = true;
             btnEdicao.setText("Habilitar Edição");
             valoresPadrao();
-            System.out.printf("\nNome: %s\n", usuarioSessao.getNome());
         } else {
             // Caso os campos estejam desabilitados, habilita os campos e altera o texto do botao
             disableInput = false;

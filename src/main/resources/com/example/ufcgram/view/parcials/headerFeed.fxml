@@ -9,8 +9,10 @@
 <?import javafx.scene.control.Button?>
 <HBox styleClass="headerFeed" stylesheets="@../../style/headerFeed.css" fx:controller="com.example.ufcgram.controller.ControllerHeaderFeed" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" >
     <ImageView styleClass="logo" onMouseClicked="#abrirFeed" pickOnBounds="true" preserveRatio="true">
-        <Image url="@../../images/logo/logotipo-ufcgram-png.png"/>
+        <Image url="@../../images/logo/logo.png"/>
     </ImageView>
     <Region HBox.hgrow="ALWAYS" />
-    <Button text="config" onAction="#abrirConfiguracao" styleClass="ordinary"/>
+    <ImageView styleClass="config" onMouseClicked="#abrirConfiguracao" pickOnBounds="true" preserveRatio="true">
+        <Image url="@../../images/config.png"/>
+    </ImageView>
 </HBox>

@@ -121,7 +121,6 @@ public class ControllerNavBar {
             usuarioController.fechar(); // fecha a tela do usuario
             createPostController.abrir(); // abre a tela de criar post
             createPostController.setUsuarioSessao(usuarioSessao); // insere o usuario em sessao na tela de criar post
-            createPostController.setControllerNavbar(this); // insere o controller para o controller da tela de criar post
         }
     }
 

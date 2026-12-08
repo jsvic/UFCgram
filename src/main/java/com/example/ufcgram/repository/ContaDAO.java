@@ -83,7 +83,7 @@ public class ContaDAO {
 
     //CREATE: é um metodo que cria um objeto de Conta no BD
     //obs: os parametros estao sem tipo pois o banco de dados ja possui os tipos nele (ao criar a tabela la)
-    public void create(Usuario usuario) {
+    public void create(Usuario usuario) throws SQLException {
 
         //String com o comando em SQL
         String sql = "INSERT INTO Conta (matr, nome, senha, email, idade, " +
@@ -109,9 +109,9 @@ public class ContaDAO {
 
             //Executa INSERT no banco de dados
             stmt.executeUpdate();
-        } catch (Exception e) {
+        } catch (SQLException e) {
             //Se ocorrer, erro: a mensagem é encapsulada em um RuntimeException
-            throw new RuntimeException("Erro ao criar conta", e);
+            throw new SQLException(e);
         }
     }
     //UPDATE: atualiza a tupla do usuario (identificada pela matricula) com as informacoes do objeto recebido

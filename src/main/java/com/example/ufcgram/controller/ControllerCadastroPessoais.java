@@ -14,6 +14,8 @@ import java.io.IOException;
 public class ControllerCadastroPessoais {
     // Controller para a pagina dos dados pessoais no Cadastro
 
+    private Usuario usuario = new Usuario(); // Cria um atributo usuario
+
     @FXML private TextField inNome; // Atributo que referencia o campo nome
     @FXML private TextField inEmail; // Atributo que referencia o campo email
     @FXML private ComboBox<String> inGenero; // Atributo que referencia o campo genero
@@ -34,16 +36,38 @@ public class ControllerCadastroPessoais {
         ); // Adiciona valor minimo e maximo do campo Idade
 
         inGenero.getItems().addAll(
-                "Masculino",
-                "Feminino",
-                "Não Binário"
+                "Homem cisgênero",
+                "Mulher cisgênero",
+                "Homem trans",
+                "Mulher trans",
+                "Pessoa não binária",
+                "Pessoa agênero",
+                "Pessoa bigênero",
+                "Pessoa de gênero fluido",
+                "Pessoa demigênero",
+                "Pessoa pangênero",
+                "Pessoa gênero neutro",
+                "Pessoa gênero queer",
+                "Travesti",
+                "Identidade de gênero não listada",
+                "Prefiro não informar"
         ); // Adiciona opcoes do campo genero
 
         mensagemController.ocultar(); // Oculta o componente mensagem
     }
 
     @FXML
-    public void abrirCadastroAcademico(ActionEvent event, Usuario usuario) throws IOException {
+    public void preencherCampos() {
+        // caso o usuario ja tenha preenchido o campo dessa pagina, mantem o valor inserido pelo usuario
+        inNome.setText(usuario.getNome());
+        inEmail.setText(usuario.getEmail());
+        inGenero.setValue(usuario.getGenero());
+        inIdade.getValueFactory().setValue(usuario.getIdade());
+
+    }
+
+    @FXML
+    public void abrirCadastroAcademico(ActionEvent event) throws IOException {
         // Metodo chamado para avancar para a proxima tela de cadastro
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource(
@@ -103,18 +127,20 @@ public class ControllerCadastroPessoais {
         genero = inGenero.getValue();  // Pega o valor do campo Genero
         idade = inIdade.getValue();  // Pega o valor do campo Idade
 
-        Usuario usuario = new Usuario(); // Cria uma instancia de usuario
         usuario.setNome(nome); // adiciona o valor do campo nome na instancia
         usuario.setEmail(email); // adiciona o valor do campo email na instancia
         usuario.setGenero(genero); // adiciona o valor do campo genero na instancia
         usuario.setIdade(idade); // adiciona o valor do campo idade na instancia
+        abrirCadastroAcademico(event); // Abre a proxima pagina
 
-        try {
-            abrirCadastroAcademico(event, usuario); // Abre a proxima pagina
-        } catch (Exception e) {
-            String[] msgError= e.getMessage().split(": "); // Seleciona apenas a mensagem necessária para o usuario
-            mensagemController.exibir("Erro no Login", msgError[1], "danger"); // Exibe o componente de Mensage com o texto do erro
-        }
+    }
+
+    @FXML
+    public void setConta(Usuario usuario){
+        // recebe um objeto e adicona como valor no atributo usuario
+
+        this.usuario = usuario;
+        preencherCampos();
     }
 }
 

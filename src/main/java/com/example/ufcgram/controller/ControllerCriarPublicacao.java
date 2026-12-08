@@ -27,15 +27,9 @@ public class ControllerCriarPublicacao {
 
     private Usuario usuarioSessao; // usuario em sessao
     private ControllerNavBar controllerNavBar; // controller do componente navbar
+    private ControllerMensagem mensagemController; //
 
     private boolean status = false; // status se esta aberto ou fechado
-
-    @FXML public void alterarStatus() {
-        status = !status;
-
-        createPublicacao.setManaged(status);
-        createPublicacao.setVisible(status);
-    }
 
     public void fechar() {
         // fecha a tela de criacao de post
@@ -97,13 +91,41 @@ public class ControllerCriarPublicacao {
         Toggle toggle = inTipo.getSelectedToggle();
         if(toggle != null) {
             RadioButton opcao = (RadioButton) toggle;
-            if(opcao == rdEvento) {
-                criarEvento();
+
+            if (opcao == rdEvento) {
+                try {
+                    criarEvento();
+                    mensagemController.exibir(
+                            "Publicação Criada",
+                            "Publicação evento foi criada com sucesso.",
+                            "accent"
+                    );
+                    controllerNavBar.abrirFeed(); // fecha a pagina e abre a listagem dos posts recomendados
+                } catch (Exception e) {
+                    mensagemController.exibir(
+                            "Erro na Criação de Publicação",
+                            extrairMensagem(e),
+                            "danger"
+                    );
+                }
             } else {
-                criarTexto();
+                try {
+                    criarTexto();
+                    mensagemController.exibir(
+                            "Publicação Criada",
+                            "Publicação texto foi criada com sucesso.",
+                            "accent"
+                    );
+                    controllerNavBar.abrirFeed(); // fecha a pagina e abre a listagem dos posts recomendados
+                } catch (Exception e) {
+                    mensagemController.exibir(
+                            "Erro na Criação de Publicação",
+                            extrairMensagem(e),
+                            "danger"
+                    );
+                }
             }
 
-            controllerNavBar.abrirFeed(); // fecha a pagina e abre a listagem dos posts recomendados
         }
     }
 
@@ -123,8 +145,7 @@ public class ControllerCriarPublicacao {
             limpar();
             fechar();
         } catch (Exception e) {
-            e.printStackTrace();
-            System.out.println("Erro ao criar evento." + e.getMessage());
+            throw new RuntimeException(e);
         }
     }
 
@@ -137,16 +158,12 @@ public class ControllerCriarPublicacao {
         try {
             PublicacaoTexto publicacao = new PublicacaoTexto(usuarioSessao.getMatricula(), texto);
             publicacao.divulgar(); //uso da interface
-            System.out.println("Publicação criada.");
-
             limpar();
             fechar();
         } catch (Exception e) {
-            e.printStackTrace();
-            System.out.println("Erro ao criar publicação" + e.getMessage());
+            throw new RuntimeException(e);
         }
 
-        System.out.printf("\nTexto: %s\n", texto);
     }
 
 
@@ -160,8 +177,23 @@ public class ControllerCriarPublicacao {
         this.usuarioSessao = usuarioSessao;
     }
 
-    public void setControllerNavbar(ControllerNavBar controller) {
-        // recebe o controller do nav bar
-        this.controllerNavBar = controller;
+    public void setControllers(ControllerNavBar controllerNavBar, ControllerMensagem controllerMensagem) {
+        // recebe os controllers
+        this.controllerNavBar = controllerNavBar;
+        this.mensagemController = controllerMensagem;
+    }
+
+    //Metodo de extração de mensagem
+    private String extrairMensagem(Exception e) {
+
+        String textoCompleto = e.getMessage();
+        if (textoCompleto == null) {
+            return "Erro desconhecido";
+        }
+        String[] partes = textoCompleto.split(": ");
+        if (partes.length < 2) {
+            return textoCompleto;
+        }
+        return partes[1];
     }
 }
