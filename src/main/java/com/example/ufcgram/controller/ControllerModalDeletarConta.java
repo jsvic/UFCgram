@@ -37,6 +37,11 @@ public class ControllerModalDeletarConta {
         this.usuarioSessao = usuarioSessao;
     }
 
+    public void setControllerMensagem(ControllerMensagem controllerMensagem) {
+        // recebe o controller do componente mesagem
+        this.mensagemController = controllerMensagem;
+    }
+
     @FXML
     public void abrirLogin(ActionEvent event) throws IOException {
         // Redereciona para o Login

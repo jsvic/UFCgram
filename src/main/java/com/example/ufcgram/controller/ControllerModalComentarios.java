@@ -18,6 +18,7 @@ import javafx.scene.layout.VBox;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class ControllerModalComentarios {
@@ -47,7 +48,6 @@ public class ControllerModalComentarios {
         this.publicacao = publicacao;
         this.usuarioSessao = usuarioSessao;
         listarComentario(publicacao.getComentarios());
-        System.out.printf("\n\npublicacao id (abrirModal): %d\nmatr autor: %d\n\n", publicacao.getIdPublicacao(), publicacao.getMatriculaCriador());
         modalPane.show(modalBox);
     }
 
@@ -55,6 +55,9 @@ public class ControllerModalComentarios {
     public void listarComentario(ArrayList<Comentario> comentarios) throws IOException {
         // lista os comentarios do post
         String itemComentario;
+        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm:ss");
+
         comentariosList.getChildren().clear(); // exclue os posts listados
         for(Comentario comentario: comentarios) {
             itemComentario = """
@@ -90,7 +93,7 @@ public class ControllerModalComentarios {
                         </VBox>
                     """.formatted(comentario.getIdComentario(),
                     new Feed().consultarUsuarioPorMatriucula(comentario.getMatriculaUsuario()).getNome(),
-                    comentario.getDataHoraInteracao().toString(), comentario.getTexto()); // cria o elemento do comentario inserindo as informacoes do objeto
+                    "%s - %s".formatted(comentario.getDataHoraInteracao().format(formatoData), comentario.getDataHoraInteracao().format(formatoHora)), comentario.getTexto()); // cria o elemento do comentario inserindo as informacoes do objeto
             FXMLLoader loader = new FXMLLoader(); // instancia um objeto de carregamento do FXML
 
             Parent item = loader.load(
@@ -120,7 +123,13 @@ public class ControllerModalComentarios {
                 }
             }); // define o evento ao clicar o botao de excluir
 
-            btnEditar.setOnAction(event -> editarComentario(textComentario, comentario, btnEditar, btnCancelar)); // define um evento ao clicar no botao de editar o comentario
+            btnEditar.setOnAction(event -> {
+                try {
+                    editarComentario(textComentario, comentario, btnEditar, btnCancelar);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }); // define um evento ao clicar no botao de editar o comentario
             btnCancelar.setOnAction(event -> desabilitarEdicao(comentario, textComentario, btnEditar, btnCancelar)); // define um evento ao clicar no botao de cancelar a edicao
             comentariosList.getChildren().add(item); // adiciona o elemento do comentario na listagem de comentagens
         }
@@ -130,9 +139,22 @@ public class ControllerModalComentarios {
     public void comentar() throws IOException {
         // cria um comentario
         Comentario comentario = new Comentario(usuarioSessao.getMatricula(), inComentario.getText(), publicacao); // cria um objeto comentario com as informacoes da conta em sessao e do campo do comentario
-        comentario.divulgar(); // cria um novo comentario através da interface divulgar
 
-        listarComentario(publicacao.getComentarios()); // lista os comentarios novamente
+        try {
+            comentario.divulgar(); // cria um novo comentario através da interface divulgar
+            listarComentario(publicacao.getComentarios()); // lista os comentarios novamente
+            mensagemController.exibir(
+                    "Comentário Feito",
+                    "Comentário feito na publicação",
+                    "accent"
+            );
+        } catch (Exception e) {
+            mensagemController.exibir(
+                    "Erro ao comentar",
+                    extrairMensagem(e),
+                    "danger"
+            );
+        }
         limpar(); // limpa o campo do conteudo do comentario
     }
 
@@ -160,26 +182,74 @@ public class ControllerModalComentarios {
     }
 
     @FXML
-    public void editarComentario(TextArea textComentario, Comentario comentario, Button editar, Button cancelar) {
+    public void editarComentario(TextArea textComentario, Comentario comentario, Button editar, Button cancelar) throws IOException {
         // altera o valor do conteudo do comentario
+        String comentarioOriginal = comentario.getTexto();
         comentario.setTexto(textComentario.getText()); // muda o valor do texto do comentario pelo valor do campo inserido pelo usuario
         comentario.setPublicacao(publicacao); //o comentario vem sem publicacao do banco de dados, para isso o set
-        comentario.editarDivulgacao(); //edita comentario com interface
 
-        desabilitarEdicao(comentario, textComentario, editar, cancelar); // desabilita a edicao
+        try {
+            comentario.editarDivulgacao(); //edita comentario com interface
+            desabilitarEdicao(comentario, textComentario, editar, cancelar); // desabilita a edicao
+            mensagemController.exibir(
+                    "Edição do Comentário",
+                    "Comentário editado",
+                    "accent"
+            );
+        } catch (Exception e) {
+            comentario.setTexto(comentarioOriginal);
+            mensagemController.exibir(
+                    "Erro ao editar comentário",
+                    extrairMensagem(e),
+                    "danger"
+            );
+        }
+
+        listarComentario(publicacao.getComentarios()); // lista os comentarios novamente
     }
 
     @FXML
     public void excluirComentario(Comentario comentario) throws IOException {
         // remove um comentario
         comentario.setPublicacao(publicacao);
-        comentario.excluirDivulgacao();
-        listarComentario(publicacao.getComentarios()); // lista os comentarios ja com o comentario excluido
+        try {
+            comentario.excluirDivulgacao();
+            listarComentario(publicacao.getComentarios()); // lista os comentarios ja com o comentario excluido
+            mensagemController.exibir(
+                    "Comentário excluido",
+                    "Comentário foi deletado com sucesso",
+                    "accent"
+            );
+        } catch (Exception e) {
+            mensagemController.exibir(
+                    "Erro ao deletar comentário",
+                    extrairMensagem(e),
+                    "danger"
+            );
+        }
     }
 
     @FXML
     public void limpar() {
         // limpa o campo de criar comentario
         inComentario.setText("");
+    }
+
+    public void setControllers(ControllerMensagem controllerMensagem) {
+        this.mensagemController = controllerMensagem;
+    }
+
+    //Metodo de extração de mensagem (obs.: eu copiei e colei em CadastroFinais)
+    private String extrairMensagem(Exception e) {
+
+        String textoCompleto = e.getMessage();
+        if (textoCompleto == null) {
+            return "Erro desconhecido";
+        }
+        String[] partes = textoCompleto.split(": ");
+        if (partes.length < 2) {
+            return textoCompleto;
+        }
+        return partes[1];
     }
 }

@@ -6,7 +6,21 @@
     -fx-alignment: CENTER;
 }
 
+.logo {
+    -fx-fit-width: 10em;
+    -fx-fit-height: 5em;
+}
+
 .logo:hover {
+    -fx-cursor: hand;
+}
+
+.config {
+    -fx-fit-width: 8em;
+    -fx-fit-height: 4em;
+}
+
+.config:hover {
     -fx-cursor: hand;
 }
 

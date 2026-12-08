@@ -28,6 +28,12 @@ public class ControllerCadastroFinais {
     private ControllerMensagem mensagemController; // Cria um objeto para o Controller do Message
 
     @FXML
+    public void preencherCampos() {
+        inDescricao.setText(usuario.getBio());
+        inSenha.setText(usuario.getSenha());
+    }
+
+    @FXML
     public void abrirLogin(ActionEvent event) throws IOException {
         // Metodo que redireciona para a pagina de dados finais do cadastro
 
@@ -52,17 +58,25 @@ public class ControllerCadastroFinais {
     public void abrirCadastroAcademico(ActionEvent event) throws IOException {
         // Meotodo chamado no botao de voltar, esse metodo redireciona para a tela de cadastro de dados academicos
 
-        Parent root = FXMLLoader.load(
-                getClass().getResource(
-                        "/com/example/ufcgram/view/viewCadastroAcademico.fxml"
-                )
-        ); // recupera o arquivo fxml
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                "/com/example/ufcgram/view/viewCadastroAcademico.fxml"
+        )
+        ); // Abre o arquivo FXML
+
+        Parent root = loader.load(); // Carrega o arquivo FXML
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
-                .getWindow(); // recupera a janela atual
+                .getWindow(); // Recupera a janela atual
 
-        stage.getScene().setRoot(root); // adiciona o arquivo fxml na janela atual
+        // inserindo os valores para o objeto, pois nao possui mais um botao de avançar
+        usuario.setBio(inDescricao.getText()); // insere o valor do campo Descricao no objeto
+        usuario.setSenha(inSenha.getText());  // insere o valor do campo Senha no objeto
+
+        ControllerCadastroAcademico controller = loader.getController(); // Armazena o controller do FXMl
+        controller.setConta(usuario); // Passa o objeto Conta para o Controller
+
+        stage.getScene().setRoot(root); // Adiona o arquino na janela
     }
 
     @FXML
@@ -93,6 +107,7 @@ public class ControllerCadastroFinais {
             }
             //Adiciona a descrição ao usuário.
             this.usuario.setBio(bio);
+            this.usuario.setSenha(senha);
 
             //Encaminha os dados para o Model e, posteriormente, para o Service.
             this.usuario.criarUsuario(this.usuario, senha, confirmarSenha);
@@ -120,8 +135,10 @@ public class ControllerCadastroFinais {
         return partes[1];
     }
 
+    @FXML
     public void setConta(Usuario usuario) {
         this.usuario = usuario;
+        preencherCampos();
     }
 
 }

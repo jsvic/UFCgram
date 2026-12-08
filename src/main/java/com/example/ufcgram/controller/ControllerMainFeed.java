@@ -334,6 +334,7 @@ public class ControllerMainFeed {
     public void abrirModalComentarios(Publicacao publicacao) throws IOException {
         // abre o modal dos comentarios do post
         modalComentarios.abrirModal(publicacao, usuarioSessao); // chama o controller  do modal e passa a publicacao e o usuario em sessao
+        modalComentarios.setControllers(mensagemController);
     }
 
     @FXML public void alterarStatus() {

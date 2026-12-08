@@ -11,14 +11,7 @@ import java.time.LocalDateTime;
 public class Comentario extends InteracaoPublicacao implements Divulgacao {
     private int idComentario;
     private String texto;
-    private LocalDateTime dataHoraInteracao;
     private Publicacao publicacao;
-
-    //Construtor sem parâmetro:
-
-    public Comentario() {
-        super();
-    }
 
     //Construtor para criar um comentário novo:
 

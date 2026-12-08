@@ -34,6 +34,7 @@ public class ControllerFeed {
         usuarioController.setControllerModals(modalExcluirController, modalEditarController, modalComentariosController, navBarController, mensagemController); // adiciona os controller para o controller da tela de perfil
         mainFeedController.setControllerModals(modalExcluirController, modalEditarController, modalComentariosController, navBarController, mensagemController); // adiciona os controllers necessarios no controller da listagem dos posts recomendados
         mainFeedController.setContaSessao(usuarioSessao); // adiciona o usuario em sessao no controller da listagem dos posts recomendados
+        createPostController.setControllers(navBarController, mensagemController); // insere o controller para o controller da tela de criar post
 
         mainFeedController.abrir(); // abre a listagem dos posts recomendados por padrao
     }

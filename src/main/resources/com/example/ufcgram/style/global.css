@@ -526,13 +526,3 @@ Classes do AtlantaFX e quando usar:
     -fx-translate-y: 12em;
     -fx-translate-x: 2em;
 }
-
-
-/* ============================================================
-   10. Imagens
-   ============================================================ */
-
-.logo {
-    -fx-fit-width: 10em;
-    -fx-fit-height: 5em;
-}

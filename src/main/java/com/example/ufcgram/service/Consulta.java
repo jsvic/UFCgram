@@ -6,6 +6,7 @@ import com.example.ufcgram.repository.ComentarioDAO;
 import com.example.ufcgram.repository.ContaDAO;
 import com.example.ufcgram.repository.CurtidaDAO;
 import com.example.ufcgram.repository.PublicacaoDAO;
+import com.example.ufcgram.validation.ValidarConta;
 
 import java.util.ArrayList;
 
@@ -19,14 +20,14 @@ public class Consulta {
 
     //Instanciar para validar os dados antes de consultar o banco de dados
 
-    private ContaCadastro contaCadastro = new ContaCadastro();
+    private ValidarConta validarConta = new ValidarConta();
 
     public ArrayList<Usuario> recomendarContas(int matricula) {
 
         int atributoMinimo = 1;
         int limiteContas = 10;
 
-        contaCadastro.validarMatricula(matricula);
+        validarConta.validarMatricula(matricula);
 
         //Buscar os dados do usuário (curso, campus e semestre inicial)
 
@@ -55,7 +56,7 @@ public class Consulta {
         //Regra da recomendação de publicações
         int limite = 20;  //Quantidade máxima de publicações recomendadas
 
-        contaCadastro.validarMatricula(matricula);
+        validarConta.validarMatricula(matricula);
 
         ArrayList<Publicacao> publicacoes = publicacaoDAO.recomendar(matricula, limite);
         carregarInteracoes(publicacoes);
@@ -66,8 +67,8 @@ public class Consulta {
     //Recuperar os seguidores em comum de duas contas
 
     public ArrayList<Usuario> buscarSeguidoresComuns(int matrSessao, int matrPerfil) {
-        contaCadastro.validarMatricula(matrPerfil);
-        contaCadastro.validarMatricula(matrSessao);
+        validarConta.validarMatricula(matrPerfil);
+        validarConta.validarMatricula(matrSessao);
 
         return dao.consultarSeguidoresComuns(matrSessao, matrPerfil);
     }
@@ -76,7 +77,7 @@ public class Consulta {
 
     public ArrayList<Publicacao> recuperarPublicacoes(int matricula) {
 
-        contaCadastro.validarMatricula(matricula);
+        validarConta.validarMatricula(matricula);
 
         ArrayList<Publicacao> publicacoes = publicacaoDAO.recuperarPorUsuario(matricula);
         carregarInteracoes(publicacoes);
@@ -88,13 +89,13 @@ public class Consulta {
 
     public ArrayList<Curtida> recuperarCurtidas(int matricula) {
 
-        contaCadastro.validarMatricula(matricula);
+        validarConta.validarMatricula(matricula);
 
         return curtidaDAO.recuperarPorUsuario(matricula);
     }
 
     public ArrayList<Publicacao> recuperarPublicacoesCurtidas(int matr) {
-        contaCadastro.validarMatricula(matr);
+        validarConta.validarMatricula(matr);
 
         ArrayList<Publicacao> publicacoes = publicacaoDAO.recuperarPublicacoesCurtidas(matr);
 
@@ -104,7 +105,7 @@ public class Consulta {
     }
 
     public ArrayList<Publicacao> recuperarPublicacoesComentadas(int matr) {
-        contaCadastro.validarMatricula(matr);
+        validarConta.validarMatricula(matr);
 
         ArrayList<Publicacao> publicacoes = publicacaoDAO.recuperarPublicacoesComentadas(matr);
 

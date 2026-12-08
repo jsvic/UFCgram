@@ -124,7 +124,7 @@ public class ControllerUsuario {
                                    <HBox styleClass="postHeaderInfos">
                                        <Label text="Criado por: %s" fx:id="criador" styleClass="title-3"/>
                                        <Region HBox.hgrow="ALWAYS" />
-                                       <Label text="%s" styleClass="text-lighter"/>
+                                       <Label text="%s" styleClass="text-lighter" wrapText="true" prefWidth="80" minHeight="-Infinity"/>
                                        <MenuButton fx:id="configPost" managed="false" visible="false" text="⋮">
                                             <items>
                                              <MenuItem text="Editar" fx:id="editar"/>
@@ -162,7 +162,7 @@ public class ControllerUsuario {
                         </Card>
                     """.formatted(texto.getIdPublicacao(),
                         feed.consultarUsuarioPorMatriucula(texto.getMatriculaCriador()).getNome(),
-                        "%s - %s".formatted(texto.getDataHoraCriacao().format(formatoData), texto.getDataHoraCriacao().format(formatoHora)) ,texto.getTexto(), texto.totalCurtidas(),
+                        "%s%s".formatted(texto.getDataHoraCriacao().format(formatoData), texto.getDataHoraCriacao().format(formatoHora)) ,texto.getTexto(), texto.totalCurtidas(),
                         texto.totalComentarios()); // cria o elemento do post, inserindo as informacoes do objeto
             } else {
                 PublicacaoEvento evento = (PublicacaoEvento) publicacao;
@@ -375,14 +375,7 @@ public class ControllerUsuario {
     public void abrirModalComentarios(Publicacao publicacao) throws IOException {
         // abre o modal dos comentarios do post
         modalComentarios.abrirModal(publicacao, usuarioSessao); // chama o controller  do modal e passa a publicacao e o usuario em sessao
-    }
-
-
-    @FXML public void alterarStatus() {
-        status = !status;
-
-        usuario.setManaged(status);
-        usuario.setVisible(status);
+        modalComentarios.setControllers(mensagemController);
     }
 
     @FXML public void abrir() {

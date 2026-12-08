@@ -175,6 +175,17 @@ public class ControllerCadastroAcademico {
     }
 
     @FXML
+    public void preencherCampos() {
+        // caso o usuario ja tenha preenchido o campo dessa pagina, mantem o valor inserido pelo usuario
+
+        inMatr.getValueFactory().setValue(usuario.getMatricula());
+        inSemestre.setValue(usuario.getSemestreInicial());
+        inCampus.setValue(usuario.getCampus());
+        inCurso.setValue(usuario.getCurso());
+
+    }
+
+    @FXML
     public void abrirCadastroFinal(ActionEvent event) throws IOException {
         // Metodo que redireciona para a pagina de dados finais do cadastro
 
@@ -199,17 +210,36 @@ public class ControllerCadastroAcademico {
     public void abrirCadastroPessoal(ActionEvent event) throws IOException {
         // Meotodo chamado no botao de voltar, esse metodo redireciona para a tela de cadastro de dados pessoais
 
-        Parent root = FXMLLoader.load(
-                getClass().getResource(
-                        "/com/example/ufcgram/view/viewCadastroPessoais.fxml"
-                )
-        ); // Recupera o arquivo FXML
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                "/com/example/ufcgram/view/viewCadastroPessoais.fxml"
+        )
+        ); // Abre o arquivo FXML
+
+        Parent root = loader.load(); // Carrega o arquivo FXML
 
         Stage stage = (Stage) ((Node) event.getSource())
                 .getScene()
                 .getWindow(); // Recupera a janela atual
 
-        stage.getScene().setRoot(root); // Adiciona o arquivo FXML na janela atual
+        String curso, semestre, campus;
+        int matr;
+
+        matr = inMatr.getValue(); //  Pega o valor do campo Matricula
+        curso = inCurso.getValue(); // Pega o valor  do campo Curso
+        semestre = inSemestre.getValue(); // Pega o valor do campo Semestre
+        campus = inCampus.getValue(); // Pega o valor do Campus
+
+        if (usuario != null){
+            usuario.setMatricula(matr); // adiciona o valor da matricula no objeto
+            usuario.setCurso(curso); // adiciona o valor da curso no objeto
+            usuario.setSemestreInicial(semestre); // adiciona o valor da semestre no objeto
+            usuario.setCampus(campus); // adiciona o valor da campus no objeto
+        }
+
+        ControllerCadastroPessoais controller = loader.getController(); // Armazena o controller do FXMl
+        controller.setConta(usuario); // Passa o objeto Conta para o Controller
+
+        stage.getScene().setRoot(root); // Adiona o arquino na janela
     }
 
     @FXML
@@ -254,9 +284,11 @@ public class ControllerCadastroAcademico {
 
     }
 
+    @FXML
     public void setConta(Usuario usuario){
         // recebe um objeto e adicona como valor no atributo usuario
 
         this.usuario = usuario;
+        preencherCampos();
     }
 }
